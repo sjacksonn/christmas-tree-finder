@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Tree Finder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-10 -31 20 32%22%3E%3Cpath fill=%22%231d6b3a%22 d=%22M0,-30 Q1.6,-22 4.8,-19 L1.9,-19.6 Q3.4,-13.5 6.8,-10 L2.7,-10.6 Q4.6,-5 8.6,-2.4 L1.6,-2.4 L1.6,0.6 L-1.6,0.6 L-1.6,-2.4 L-8.6,-2.4 Q-4.6,-5 -2.7,-10.6 L-6.8,-10 Q-3.4,-13.5 -1.9,-19.6 L-4.8,-19 Q-1.6,-22 0,-30Z%22/%3E%3C/svg%3E">
+<meta name="description" content="Where to buy a real Christmas tree in London and New York: tree lots, garden centres, markets and spots pinned by locals.">
+<meta property="og:title" content="Christmas Tree Finder">
+<meta property="og:description" content="Where to buy a real Christmas tree in London and New York.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, archival — a field guide to the city's tree lots
+   IDEA: one screen like a phone map app: the city fills the view, a list sheet pulls up from below
+   PICTURE: the map itself, pale paper land, green Christmas tree pins, a lit tree in the logo
+   COLOUR+TYPE: paper #faf9f5 / ink #111 / fir green #1d6b3a; Inter Tight 800 title, Inter Tight body
+   LAYOUT: mobile first; header, full-bleed map, bottom sheet; desktop moves the sheet to a floating left panel */
+:root{color-scheme:light;--bg:#faf9f5;--map:#f1efe9;--land:#e6e3da;--edge:#cbc6b8;--ink:#111;--dim:#6b6a64;--green:#1d6b3a;--card:#fff;--line:#e2dfd6;--peek:104px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative}
+header{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c";gap:18px;align-items:center;padding:20px 18px 18px;border-bottom:1px solid var(--ink);background:var(--bg)}
+h1{grid-area:t;font:800 clamp(27px,7.6vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;display:flex;align-items:flex-end;gap:7px;white-space:nowrap}
+h1 svg{width:30px;height:46px;flex:none;overflow:visible;margin-bottom:-3px}
+.tw{animation:none}
+.ctrls{grid-area:c;display:flex;gap:10px;align-items:center}
+.city{position:relative}
+.city select{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 38px 8px 16px;font-weight:700;font-size:16px;min-height:42px;cursor:pointer}
+.city::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.pinbtn{border:0;background:var(--green);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:42px;white-space:nowrap}
+.pinbtn[aria-pressed=true]{background:var(--ink)}
+.info{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:var(--card);cursor:pointer;font:700 18px/1 Georgia,serif;font-style:italic}
+.mapwrap{position:relative;overflow:hidden;background:var(--map);touch-action:none}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+#map.drop{cursor:crosshair}
+.boro{fill:var(--land);stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke}
+.blabel{fill:#8d8a80;font:600 10px "Inter Tight",sans-serif;text-anchor:middle;pointer-events:none;letter-spacing:.05em;text-transform:uppercase}
+.pin{cursor:pointer}
+.pin .t{fill:var(--green)}
+.pin.area .t{fill:#7da689}
+.pin.com .t{fill:#14502a}
+.pin .bb{fill:#c8302a}
+.pin.sel .t{fill:var(--ink)}
+.pin .glow{fill:var(--ink);opacity:0}
+.pin.sel .glow{opacity:.12}
+.pin .num{fill:#fff;font:700 7px "Inter Tight",sans-serif;text-anchor:middle}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}
+.zoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font-size:20px;cursor:pointer}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:600;padding:8px 16px;border-radius:999px;white-space:nowrap;font-size:14px;z-index:3}
+/* popup */
+.detail{position:absolute;left:10px;right:10px;bottom:calc(var(--peek) + 10px);background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px #0002;z-index:3}
+.detail h3{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
+.detail .x{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--dim)}
+.kv{display:grid;grid-template-columns:5em minmax(0,1fr);gap:3px 10px;font-size:14px;margin:8px 0 12px}
+.kv dt{color:var(--dim)}.kv dd{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--green);color:var(--green)}
+.tag.soft{border-color:var(--line);color:var(--dim)}.tag.fill{background:var(--green);color:#fff}
+.go{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;font-size:14px;margin:0 6px 0 0;border:1px solid var(--ink);cursor:pointer}
+.go.ghost{background:none;color:var(--ink)}
+/* sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;height:var(--peek);background:var(--bg);border-top:1px solid var(--ink);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0001;z-index:4;display:flex;flex-direction:column;transition:height .25s ease}
+.sheet.full{height:calc(100% - 44px)}
+.sheet.form{height:auto;max-height:calc(100% - 44px)}
+.handle{border:0;background:none;width:100%;padding:8px 16px 4px;cursor:pointer;display:grid;justify-items:center;gap:4px;touch-action:none}
+.handle i{width:40px;height:4px;border-radius:9px;background:#c9c5ba}
+.handle span{font-size:13px;color:var(--dim);font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 12px}
+.tabs button{border:0;background:none;padding:8px 6px 10px;min-height:44px;font-weight:700;font-size:15px;cursor:pointer;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.tabs span{font-weight:500;color:var(--dim)}
+.body{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.sheet:not(.full) .body{display:none}
+.form.placing label,.form.placing .save,.form.placing #f-status{display:none}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.price{display:grid;gap:6px}
+.price b{font:800 30px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--green);white-space:nowrap}
+.price small{color:var(--dim);font-size:13px;display:block;margin-top:3px}
+.prow{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.prow span:last-child{white-space:nowrap;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=search],.form input,.form select{width:100%;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);min-height:44px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li button{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:start;gap:0 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 16px;cursor:pointer}
+ul.list li button.sel{background:#fff;box-shadow:inset 3px 0 0 var(--green)}
+ul.list .i{font:800 18px/1.15 "Inter Tight",sans-serif;color:var(--green);grid-row:span 3}
+ul.list .p{grid-column:3;grid-row:1;font:700 13px/1 "Inter Tight",sans-serif;color:var(--green);background:#e7f0e9;padding:5px 9px;border-radius:999px;white-space:nowrap;margin-top:1px}
+ul.list .m{grid-column:2/4;font-size:12px;color:var(--dim);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 8px}
+ul.list .m b{font-weight:600;color:var(--ink)}
+ul.list .a,ul.list .n{grid-column:2}
+ul.list .n{font-weight:700;line-height:1.25}
+ul.list .a{color:var(--dim);font-size:13px}
+.count{color:var(--dim);font-size:13px}
+.form{display:grid;gap:10px;padding:6px 16px 16px;overflow-y:auto}
+.form label{font-size:13px;color:var(--dim);display:grid;gap:4px}
+.form .row{display:flex;gap:8px;flex-wrap:wrap}
+.form button{min-height:44px;border-radius:999px;border:0;padding:10px 18px;font-weight:700;cursor:pointer}
+.form .save{background:var(--green);color:#fff}.form .save:disabled{opacity:.4;cursor:not-allowed}
+.form .cancel{background:none;border:1px solid var(--ink)}
+.note{font-size:13px;color:var(--dim)}
+/* info panel */
+.about{position:absolute;right:10px;top:10px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 40px #0003;z-index:7;font-size:14px}
+.about h2{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
+.about h4{margin:14px 0 4px;font-size:13px;color:var(--dim);font-weight:600}
+.about ul{margin:0;padding-left:18px}
+.about a{color:var(--ink)}
+.about .x{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--dim)}
+.mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.mail code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
+@media(min-width:760px){
+ header{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t c";padding:24px 28px 22px;gap:24px}
+ h1{font-size:44px}h1 svg{width:38px;height:60px}
+ .ctrls{justify-content:flex-end}
+ .sheet{left:16px;right:auto;bottom:16px;width:400px;border:1px solid var(--ink);border-radius:10px;--peek:104px}
+ .sheet.full{height:calc(100% - 32px)}
+ .sheet.form{max-height:calc(100% - 32px)}
+ .detail{left:432px;right:auto;bottom:16px;width:360px}
+ .zoom{right:16px;top:16px}
+ .about{right:16px;top:16px}
+}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw2 1.8s ease-in-out infinite}.tw:nth-of-type(2){animation-delay:-.6s}.tw:nth-of-type(3){animation-delay:-1.2s}.tw:nth-of-type(4){animation-delay:-.3s}.tw:nth-of-type(5){animation-delay:-.9s}.tw:nth-of-type(6){animation-delay:-1.5s}@keyframes tw2{50%{opacity:.15}}.pin.sel .glow{animation:tw 1.6s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header>
+  <h1><svg viewBox="-10 -33 20 34" aria-hidden="true"><defs><radialGradient id="bulb"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs><path id="logoTree" fill="#1d6b3a"/><g><circle class="tw" cx="0" cy="-30.5" r="3.2" fill="url(#bulb)"/><circle class="tw" cx="2.4" cy="-20.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-3.4" cy="-13.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="3.6" cy="-8" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-5.6" cy="-4" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="1" cy="-15.5" r="1.4" fill="#e0453b"/></g></svg>Christmas Tree Finder</h1>
+  <div class="ctrls">
+   <label class="city"><span hidden>City</span><select id="city" aria-label="City"><option value="ldn">London</option><option value="nyc">New York</option></select></label>
+   <button class="pinbtn" id="pinbtn" aria-pressed="false">+ Pin your spot</button>
+   <button class="info" id="infobtn" aria-label="About and sources" aria-expanded="false">i</button>
+  </div>
+ </header>
+ <div class="mapwrap" id="mapwrap">
+  <svg id="map" role="img" aria-label="Map of Christmas tree sellers"><g id="world"></g><g id="labels"></g><g id="pins"></g></svg>
+  <div class="hint" id="hint" hidden>Tap the map where you saw trees</div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit city" style="font-size:14px">⤢</button></div>
+  <div class="detail" id="detail" aria-live="polite" hidden></div>
+  <section class="sheet" id="sheet">
+   <button class="handle" id="handle" aria-expanded="false" aria-controls="sbody"><i></i><span id="hlabel">Show list</span></button>
+   <div class="tabs" role="tablist" id="tabs"><button role="tab" id="t-off" aria-selected="true">Official <span id="n-off"></span></button><button role="tab" id="t-com" aria-selected="false">Community <span id="n-com"></span></button></div>
+   <div class="body" id="sbody">
+    <div class="sec"><input type="search" id="q" placeholder="Search name, street or area" aria-label="Search"></div>
+    <ul class="list" id="list"></ul>
+   </div>
+   <div class="form" id="form" hidden>
+    <div><b>Add a spot</b> <span class="note" id="formnote">Tap the map to place it.</span></div>
+    <label>What is it<input id="f-name" maxlength="50" placeholder="e.g. Bodega on 5th & Union"></label>
+    <label>Address or cross streets (optional)<input id="f-addr" maxlength="80" placeholder="e.g. 5th Ave & Union St, Brooklyn"></label>
+    <label>Type<select id="f-kind"><option>Bodega / deli</option><option>Street stand</option><option>Shop / supermarket</option><option>Other</option></select></label>
+    <label>Price you saw (optional)<input id="f-price" maxlength="30" placeholder="e.g. $120 for 6ft"></label>
+    <label>Note (optional)<input id="f-note" maxlength="90" placeholder="e.g. open late, cash only"></label>
+    <div class="row"><button class="save" id="f-save" disabled>Save pin</button><button class="cancel" id="f-cancel">Cancel</button></div>
+    <div class="note" id="f-status"></div>
+   </div>
+  </section>
+  <div class="about" id="about" hidden role="region" aria-label="About">
+   <button class="x" id="aboutx" aria-label="Close">×</button>
+   <h2>About this map</h2>
+   <p style="margin:0">Real places to buy a real tree in London and New York, compiled on 1 December 2026, plus spots people pin themselves.</p>
+   <h4>How to read it</h4>
+   <ul><li>Dark green trees sit at a street address. Light green trees are pop-ups listed only by park or neighbourhood.</li><li>Hours and prices only appear where a seller or guide published them. Anything marked with an earlier year comes from that season.</li><li>Pop-up pitches move year to year. Check before you travel.</li><li>Community pins come from people using this page and aren't checked.</li></ul>
+   <h4>Sources</h4>
+   <ul id="srcs"></ul>
+   <h4>Map</h4>
+   <p style="margin:0">Borough boundaries: NYC Department of City Planning (via dwillis/nyc-maps) and London borough outlines (via housequest-data on GitHub).</p>
+   <h4>Spotted a mistake?</h4>
+   <div class="mail"><code id="mailaddr"></code><button class="go ghost" id="copymail" style="min-height:34px;padding:4px 12px">Copy</button></div>
+  </div>
+ </div>
+</div>
+<script>
+{
+const KIND={lot:"Pop-up lot",gc:"Garden centre",mkt:"Market",store:"Big store",farm:"Farm",com:"Community pin"};
+const PN="https://www.pinesandneedles.com/pages/christmas-trees-near-me";
+const PNP="6ft Nordmann from £85 (value 6ft £59)";
+const CF="https://www.thechristmasforest.co.uk/";
+// [city, name, kind, lat, lon, address, hours, price, url, precise]
+const RAW=[
+// ---- London: shops and markets
+["ldn","Columbia Road Flower Market","mkt",51.5293,-0.0697,"Columbia Rd, E2 7RG","Sundays 8am–3pm; late Wednesday nights in the run-up to Christmas","Varies by stall","https://www.columbiaroad.info/",1],
+["ldn","Camden Garden Centre","gc",51.5427,-0.1325,"2 Barker Drive, St Pancras Way, NW1 0JW","","","https://www.camdengardencentre.co.uk/",1],
+["ldn","Alexandra Palace Garden Centre","gc",51.5958,-0.1262,"Alexandra Palace Way, N22 7BB","","","https://www.capitalgardens.co.uk/store-locations/alexandra-palace-garden-centre/",1],
+["ldn","Capital Gardens Wandsworth Common","gc",51.4497,-0.1712,"Dorlcote Rd, SW18","","","https://www.capitalgardens.co.uk/",0],
+["ldn","Capital Gardens East Sheen","gc",51.4640,-0.2660,"East Sheen, SW14","","","https://www.capitalgardens.co.uk/",0],
+["ldn","Clifton Nurseries","gc",51.5226,-0.1822,"5a Clifton Villas, Maida Vale, W9 2PH","","Nordmann firs from 2.5ft to 10ft+","https://www.clifton.co.uk/",1],
+["ldn","Battersea Flower Station","gc",51.4744,-0.1648,"320 Battersea Park Rd, SW11 3BX","","","https://batterseaflowerstation.co.uk/",1],
+["ldn","Neal's Nurseries","gc",51.4502,-0.1789,"Heathfield Rd, SW18 3HR","","","https://www.timeout.com/london/shopping/neals-nurseries",1],
+["ldn","The Chelsea Gardener","gc",51.4886,-0.1706,"125 Sydney St, SW3 6NR","","Upmarket","https://www.chelseagardener.com/",1],
+["ldn","Rassells of Kensington","gc",51.4972,-0.1958,"80 Earls Court Rd, W8 6EQ","","","https://www.rassells.com/",1],
+["ldn","Sunshine Garden Centre","gc",51.6040,-0.1332,"Durnsford Rd, Bounds Green, N11 2EL","","","https://www.timeout.com/london/things-to-do/sunshine-garden-centre",0],
+["ldn","The Palace Gardener","gc",51.4721,-0.2181,"Bishop's Avenue, Fulham, SW6","Trees from late November","","https://www.timeout.com/london/attractions/the-palace-gardener",1],
+["ldn","Brockley Market","mkt",51.4656,-0.0309,"Lewisham College car park, SE4","Saturdays; pre-order or choose on the day","","https://www.timeout.com/london/shopping/brockley-market-1",1],
+["ldn","Petersham Nurseries","gc",51.4455,-0.3021,"Church Lane, Richmond, TW10","","","https://petershamnurseries.com/",1],
+["ldn","Big Penny Social","lot",51.5918,-0.0408,"1 Priestley Way, Walthamstow, E17 6AL","From 21 Nov, in the outside garden","Free mulled wine or hot chocolate with every tree","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london",1],
+["ldn","The Nunhead Gardener","gc",51.4667,-0.0527,"Railway arch at Nunhead station, SE15","","Delivery £10.95","https://www.thenunheadgardener.com/",1],
+["ldn","Boma Garden Centre","gc",51.5501,-0.1372,"51–53 Islip St, Kentish Town, NW5 2DL","","","https://www.boma.london/",1],
+["ldn","Christmas Tree Farm, Enfield","farm",51.6712,-0.1265,"East Lodge Lane, Botany Bay, EN2 8AS","Late Nov to Christmas Eve (2023 dates)","Pick your own","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london",1],
+["ldn","South London Christmas Tree Farm","farm",51.3486,0.1335,"Westwood Farm, Rock Hill, Chelsfield, BR6 7PP","Late Nov to mid Dec (2023 dates)","Cash or cheque only","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london",1],
+...[["Little Brook Green",51.4968,-0.2172],["Eel Brook Common",51.4776,-0.1962],["West Ealing",51.5128,-0.3195],["Acton",51.5079,-0.2702],["Hanwell",51.5112,-0.3375],["Hampstead Heath",51.5598,-0.1655]].map(([n,a,o])=>["ldn","Shoots and Leaves · "+n,"lot",a,o,n+" collection point","From 20 Nov until Christmas","Collection, delivery or installation","https://christmastrees.london/",0]),
+// ---- Pines and Needles pitches (2026 store list)
+...[["Battersea Park",51.4795,-0.1575],["Brockwell Park",51.4508,-0.1062],["Clissold Park",51.5612,-0.0875],["Victoria Park",51.5367,-0.0398],["Regent's Park",51.5290,-0.1545],["Highgate · The Woodman",51.5763,-0.1444],["Hampstead · Spaniards Inn",51.5704,-0.1737],["Notting Hill",51.5097,-0.1962],["Chiswick",51.4918,-0.2585],["Barnes",51.4712,-0.2440],["Fulham Broadway",51.4802,-0.1952],["Putney",51.4614,-0.2168],["Tooting Bec Lido",51.4318,-0.1408],["Crystal Palace · St John's",51.4187,-0.0831],["Greenwich Park",51.4769,-0.0008],["Peckham Rye",51.4598,-0.0648],["Burgess Park",51.4826,-0.0874],["Canada Water",51.4979,-0.0497],["Shoreditch · St Leonard's",51.5266,-0.0775],["Hoxton",51.5318,-0.0815],["Highbury",51.5491,-0.1012],["Finsbury Park",51.5703,-0.1035],["Tufnell Park",51.5566,-0.1382],["Upper Holloway",51.5640,-0.1292],["Stoke Newington · W. Hackney",51.5553,-0.0747],["Dulwich",51.4452,-0.0862],["Blackheath",51.4676,0.0081],["Lavender Hill",51.4641,-0.1592],["Vauxhall City Farm",51.4864,-0.1179],["Wimbledon Park",51.4366,-0.2052],["Kensal Green · St John's",51.5300,-0.2161],["Maida Vale · St Mark's",51.5312,-0.1823],["Ealing Common",51.5101,-0.2883],["Covent Garden",51.5121,-0.1227],["Finchley",51.6001,-0.1931],["Southgate",51.6324,-0.1281],["Ducketts Common",51.5866,-0.1012],["Lee Valley · Waterworks",51.5605,-0.0398],["Beckenham Green",51.4085,-0.0251],["Rose Hill Park",51.3896,-0.1851],["Kingston",51.4121,-0.3009],["Richmond Rugby Club",51.4652,-0.3011]].map(([n,a,o])=>["ldn","Pines and Needles · "+n,"lot",a,o,n+" pitch","From late November",PNP,PN,0]),
+// ---- The Christmas Forest (area pins)
+...[["Battersea",51.4760,-0.1620],["Lavender Hill",51.4648,-0.1640],["Dulwich",51.4480,-0.0820],["Highbury",51.5520,-0.0985],["Hackney",51.5450,-0.0560],["Finsbury Park",51.5675,-0.1065],["Stoke Newington",51.5620,-0.0800],["Ealing",51.5130,-0.3050],["Kensal Green",51.5310,-0.2240],["Putney",51.4600,-0.2120],["Richmond",51.4610,-0.3030],["Lea Valley",51.5650,-0.0450]].map(([n,a,o])=>["ldn","The Christmas Forest · "+n,"lot",a,o,n+" forest","Opens around end of November; Time Out lists 8am–11pm","From £15 (Time Out)",CF,0]),
+// ---- New York
+["nyc","SoHo Trees (flagship)","lot",40.7226,-74.0061,"76 Varick St at Canal St","Opens after Thanksgiving","7ft Fraser about $200 with stand (Dec 2025); 6ft $199","https://www.sohotrees.com/",1],
+["nyc","SoHo Trees · Washington Market Park","lot",40.7170,-74.0108,"Greenwich St, between Chambers & Reade","","6–7ft about $245 in Tribeca (Dec 2025)","https://www.sohotrees.com/",1],
+["nyc","SoHo Trees · James J Walker Park","lot",40.7302,-74.0071,"421 Hudson St","","","https://www.sohotrees.com/",1],
+["nyc","SoHo Trees · Theodore Roosevelt Park","lot",40.7818,-73.9728,"Central Park West, between 80th & 81st","","","https://www.sohotrees.com/",1],
+["nyc","SoHo Trees · St Augustus Gardens","lot",40.7349,-73.9832,"328 2nd Ave","","","https://www.sohotrees.com/",1],
+["nyc","Tree Riders NYC","lot",40.7298,-73.9871,"131 E 10th St at 2nd Ave","","Delivers by bike; wreaths and lights too","https://www.treeridersnyc.com/",1],
+["nyc","NYC Tree Shop · Kips Bay","lot",40.7413,-73.9787,"28th St & 2nd Ave","","From $149.99","https://www.nyctreeshop.com/",1],
+["nyc","NYC Tree Shop · Upper East Side","lot",40.7648,-73.9580,"67th St & 1st Ave","","From $149.99","https://www.nyctreeshop.com/",1],
+["nyc","NYC Tree Shop · StuyTown","lot",40.7318,-73.9812,"276 1st Ave","","From $149.99","https://www.nyctreeshop.com/",1],
+["nyc","NYC Tree Shop · Battery Park City","lot",40.7069,-74.0175,"77 Battery Place","","From $149.99","https://www.nyctreeshop.com/",1],
+["nyc","Urban Garden Center","gc",40.7990,-73.9417,"1640 Park Ave at E 116th St, East Harlem","9am–9pm daily (amNY); some guides say 10am–7pm","From about $15/ft; 7ft Fraser $175 (Dec 2025)","https://www.urbangardennyc.com/",1],
+["nyc","Greg's Trees · Domino Park","lot",40.7146,-73.9681,"S 4th St between Kent Ave & River St, Williamsburg","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · McCarren Park","lot",40.7216,-73.9521,"Driggs Ave between Manhattan Ave & Lorimer St","Open 24 hours (2025 season)","6ft $129 (Gothamist); Fraser from $169.99 delivered","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · American Playground","lot",40.7283,-73.9576,"Franklin St between Noble & Milton Sts, Greenpoint","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · Murray Playground","lot",40.7474,-73.9478,"21st St between 45th Ave & 45th Rd, Long Island City","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · JJ Byrne Park","lot",40.6731,-73.9852,"5th Ave between 3rd & 4th Sts, Park Slope","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · Greenwood Park","lot",40.6610,-73.9866,"555 7th Ave, South Slope","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","Greg's Trees · Hanks Bar","lot",40.6968,-73.9318,"613 Bushwick Ave, Bushwick","Open 24 hours (2025 season)","Fraser from $169.99 incl. local delivery (online)","https://www.gregstrees.com/",1],
+["nyc","NYC Trees","lot",40.7606,-73.9957,"605 10th Ave, Hell's Kitchen","Open 24/7","Packages from $109 incl. stand, delivery and setup (older price)","https://www.nyctrees.com/",1],
+["nyc","Christmas Tree Brooklyn","lot",40.6761,-73.9664,"184 Underhill Ave, Prospect Heights","9am–9pm","Free delivery in the five boroughs","https://www.christmastreebrooklyn.com/",1],
+["nyc","Paradise Florist","gc",40.7266,-73.9514,"104 Norman Ave, Greenpoint","","Cash only; budget options","https://greenpointers.com/",1],
+["nyc","House of Holiday","lot",40.6893,-73.8551,"90-02 Atlantic Ave, Ozone Park","10am–11pm","Trees 2–15ft","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/",1],
+["nyc","J.G. Brands Christmas Trees","lot",40.7309,-73.7251,"235th Ct & Hillside Ave, Bellerose","7am–7pm","Trees 5–15ft, custom up to 35ft","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/",1],
+["nyc","Old First Nursery School tree sale","lot",40.6742,-73.9771,"729 Carroll St, Park Slope","Sat & Sun 9am–6pm","Fundraiser for the school","https://www.oldfirstnurseryschool.org/tree-sale",1],
+["nyc","Brooklyn Terminal Market","mkt",40.6385,-73.9178,"Foster Ave, Canarsie","","From about $10/ft; free parking","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/",1],
+["nyc","AA Trees","lot",40.5877,-73.9606,"2744 Coney Island Ave","9am–1am","Free delivery, includes installation","https://www.nycchristmastrees.com/",1],
+["nyc","Queens County Farm Museum","farm",40.7477,-73.7215,"73-50 Little Neck Pkwy, Floral Park","","","https://www.queensfarm.org/",1],
+["nyc","Vic & Nic Christmas Trees","lot",40.7921,-73.9736,"Broadway & W 93rd St","Cash only, tax included","6–7ft Balsam $180, Fraser $200; 3–4ft $80 (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","West Side Stop One Deli","lot",40.7927,-73.9713,"Amsterdam Ave & W 94th St","","6ft $120; smaller $45 (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","Uptown X-Mas Trees","lot",40.7896,-73.9716,"Columbus Ave & W 90th St","","6ft Balsam $150, Fraser $175; small from $45 (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","PlantShed","gc",40.7934,-73.9707,"Amsterdam Ave & W 95th St","","6ft $200; 7ft Fraser up to $235; small from $75 (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","Key Food · Upper West Side","store",40.7941,-73.9701,"W 96th St & Amsterdam Ave","","4–5ft $60, 5–6ft $90, 6–7ft $120; free delivery (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","Whole Foods · Upper West Side","store",40.7929,-73.9669,"Columbus Ave & W 97th St","","6ft $89.99 + tax, pre-bundled, carry it home (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
+["nyc","Whole Foods Tribeca","store",40.7157,-74.0112,"270 Greenwich St","","7–8.5ft $90 + tax (Manhattan, Dec 2025)","https://tribecacitizen.com/",1],
+["nyc","Home Depot · Staten Island","store",40.6145,-74.0835,"545 Targee St, Park Hill","Mon–Sat 6am–10pm, Sun 7am–8pm","Douglas, Fraser and Balsam firs","https://www.homedepot.com/",1],
+["nyc","Home Depot · Mariner's Harbor","store",40.6262,-74.1585,"2501 Forest Ave","Mon–Sat 6am–10pm, Sun 7am–8pm","","https://www.homedepot.com/",1]
+];
+const SEED=RAW.map((r,i)=>({id:"s"+i,city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9]}));
+const PRICE={
+ ldn:{big:"£85",lbl:"6ft Nordmann fir, Pines and Needles list price (2026)",rows:[["6ft value Nordmann, Pines and Needles","£59"],["7ft premium Nordmann, Pines and Needles","£110"],["9ft premium Nordmann, Pines and Needles","£175"]]},
+ nyc:{big:"$129–$245",lbl:"6–7ft fir at NYC stands, as reported",rows:[["6ft, Greg's Trees McCarren Park","$129"],["7ft Fraser, Urban Garden Center (2025)","$175"],["7ft Fraser, SoHo Trees (2025)","$200"],["Upper West Side 6–7ft range","$90–$200"]]}
+};
+const CONTACT="christmastreefinder@morning.fyi";
+const SOURCES=[["Time Out London","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london"],["Secret London","https://secretldn.com/where-to-buy-a-christmas-tree-in-london/"],["What The Redhead Said","https://whattheredheadsaid.com/christmas-trees-in-london/"],["Londonist","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london"],["Pines and Needles","https://www.pinesandneedles.com/pages/christmas-trees-near-me"],["Secret NYC","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/"],["Time Out New York","https://www.timeout.com/newyork/shopping/every-christmas-tree-store-worth-going-to-in-nyc"],["amNY","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/"],["Greg's Trees","https://www.gregstrees.com/"],["ABC7 New York","https://abc7ny.com/post/christmas-tree-shopping-around-nyc-prices-real-trees-holiday-season/18236427/"],["Gothamist","https://gothamist.com/"],["West Side Rag","https://www.westsiderag.com/"],["Greenpointers","https://greenpointers.com/"],["StreetEasy","https://streeteasy.com/blog/christmas-trees-nyc-best-cheapest/"],["Tribeca Citizen","https://tribecacitizen.com/"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const svg=$("map"),world=$("world"),pinsG=$("pins"),labelsG=$("labels"),sheet=$("sheet");
+const TREE="M0,-30 Q1.6,-22 4.8,-19 L1.9,-19.6 Q3.4,-13.5 6.8,-10 L2.7,-10.6 Q4.6,-5 8.6,-2.4 L1.6,-2.4 L1.6,0.6 L-1.6,0.6 L-1.6,-2.4 L-8.6,-2.4 Q-4.6,-5 -2.7,-10.6 L-6.8,-10 Q-3.4,-13.5 -1.9,-19.6 L-4.8,-19 Q-1.6,-22 0,-30Z";
+$("logoTree").setAttribute("d",TREE);
+let tab="off",GEO=null,city="ldn",filter="all",sel=null,drop=false,draft=null,community=[],mine=[],shared=[],myId=null,db=null,canShare=false,NUM={};
+let T={s:1,x:0,y:0,min:1},proj=null;
+try{const c=localStorage.getItem("ctf-city");if(c==="nyc"||c==="ldn")city=c}catch(e){}
+$("city").value=city;
+const wide=()=>window.innerWidth>=760;
+function insets(){return wide()?{l:432,b:16,t:16,r:64}:{l:12,b:114,t:12,r:12}}
+function makeProj(){
+ const rings=GEO[city].flatMap(f=>f[1]);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ rings.forEach(r=>r.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));
+ const k=Math.cos((y0+y1)/2*Math.PI/180);
+ proj={w:(x1-x0)*k,h:y1-y0,f:([lon,lat])=>[(lon-x0)*k*1000,(y1-lat)*1000],inv:([px,py])=>[px/1000/k+x0,y1-py/1000]};
+}
+const HOME={ldn:{lat:51.505,lon:-0.115,z:[2.1,1.5]},nyc:{lat:40.725,lon:-73.975,z:[2.6,1.8]}};
+function homeView(){fit();const h=HOME[city],[x,y]=scr(h.lon,h.lat),I=insets(),W=svg.clientWidth,H=svg.clientHeight;T.x+=I.l+(W-I.l-I.r)/2-x;T.y+=I.t+(H-I.t-I.b)/2-y;zoomAt(h.z[wide()?1:0],I.l+(W-I.l-I.r)/2,I.t+(H-I.t-I.b)/2)}
+function drawWorld(){makeProj();world.innerHTML=GEO[city].map(([n,rings])=>`<path class="boro" d="${rings.map(r=>"M"+r.map(p=>proj.f(p).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("")}"><title>${esc(n)}</title></path>`).join("");homeView()}
+function fit(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!proj)return;const I=insets();
+ const aw=W-I.l-I.r,ah=H-I.t-I.b,pw=proj.w*1000,ph=proj.h*1000,s=Math.min(aw/pw,ah/ph);
+ T={s,x:I.l+(aw-pw*s)/2,y:I.t+(ah-ph*s)/2,min:s*0.7};render();
+}
+function scr(lon,lat){const [px,py]=proj.f([lon,lat]);return[px*T.s+T.x,py*T.s+T.y]}
+function visible(){
+ const q=$("q").value.trim().toLowerCase();
+ const all=tab==="com"?community.filter(s=>s.city===city):SEED.filter(s=>s.city===city);
+ return all.filter(s=>(tab==="com"||filter==="all"||s.kind===filter)&&(!q||(s.name+" "+s.addr).toLowerCase().includes(q)));
+}
+function render(){
+ if(!proj)return;
+ world.setAttribute("transform",`translate(${T.x},${T.y}) scale(${T.s})`);
+ const fs=T.s/T.min*0.7;
+ labelsG.innerHTML=(city==="nyc"||fs>2)?GEO[city].map(([n,rings])=>{let best=rings[0];rings.forEach(r=>{if(r.length>best.length)best=r});let sx=0,sy=0;best.forEach(p=>{sx+=p[0];sy+=p[1]});const [x,y]=scr(sx/best.length,sy/best.length);return`<text class="blabel" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(n)}</text>`}).join(""):"";
+ const items=visible().sort((a,b)=>(a.id===sel)-(b.id===sel)||b.lat-a.lat);
+ const r=Math.min(1.25,(svg.clientWidth<600?0.62:0.85)+fs*0.07);
+ pinsG.innerHTML=items.map(s=>{const [x,y]=scr(s.lon,s.lat);return`<g class="pin${s.precise?"":" area"}${s.kind==="com"?" com":""}${sel===s.id?" sel":""}" data-id="${esc(s.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r.toFixed(2)})" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/>${s.kind==="com"?'<circle class="bb" cx="2.6" cy="-7" r="1.9"/><circle class="bb" cx="-2" cy="-15" r="1.5"/>':""}${sel===s.id&&NUM[s.id]?`<text class="num" y="-4.5">${NUM[s.id]}</text>`:""}</g>`}).join("")+(draft?(()=>{const [x,y]=scr(draft.lon,draft.lat);return`<g class="pin com sel" transform="translate(${x},${y}) scale(1.3)"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/></g>`})():"");
+}
+function priceTag(s){const m=String(s.price||"").match(/[£$]\s?\d[\d,]*(\.\d+)?/g);if(!m)return"";const v=m.map(x=>[x[0],parseFloat(x.slice(1).replace(/[\s,]/g,""))]).sort((a,b)=>a[1]-b[1])[0];return(m.length>1||/from|start/i.test(s.price)?"from ":"")+v[0]+(v[1]%1?v[1].toFixed(2):v[1])}
+function hoursTag(s){const h=String(s.hours||"");if(/24 ?hours|24\/7/i.test(h))return"Open 24h";const m=h.match(/\d{1,2}(:\d\d)?\s?[ap]m\s?[–-]\s?\d{1,2}(:\d\d)?\s?[ap]m/i);return m?m[0]:""}
+function renderList(){
+ const items=visible().sort((a,b)=>a.name.localeCompare(b.name));
+ NUM={};items.forEach((s,i)=>NUM[s.id]=i+1);
+ const nc=community.filter(s=>s.city===city).length,no=SEED.filter(s=>s.city===city).length;
+ $("n-off").textContent=no;$("n-com").textContent=nc;
+ $("list").innerHTML=items.map((s,i)=>`<li><button data-id="${esc(s.id)}" class="${sel===s.id?"sel":""}"><span class="i">${i+1}</span><span class="n">${esc(s.name)}${s.kind==="com"?' <span class="tag fill">'+esc(s.sub||"community")+'</span>':""}</span>${priceTag(s)?`<span class="p">${esc(priceTag(s))}</span>`:""}<span class="a">${esc(s.addr)}</span><span class="m"><span>${esc(s.kind==="com"?(s.price?"Saw "+s.price:"Community pin"):KIND[s.kind])}</span>${hoursTag(s)?`<b>${esc(hoursTag(s))}</b>`:""}${s.precise?"":"<span>Area pin</span>"}</span></button></li>`).join("")||(tab==="com"&&!$("q").value?`<li class="sec note">No community pins in ${city==="ldn"?"London":"New York"} yet. Know a bodega, corner shop or street stand selling trees? Tap <b>+ Pin your spot</b>.</li>`:'<li class="sec note">Nothing matches. Try another filter.</li>');
+}
+function renderPrice(){}
+function renderChips(){filter="all"}
+function setSheet(state){sheet.classList.toggle("full",state==="full");sheet.classList.toggle("form",state==="form");$("handle").setAttribute("aria-expanded",state==="full");$("hlabel").textContent=state==="full"?"Show map":state==="form"?"Add a spot":`${visible().length} ${tab==="com"?"community spots":"places"} · Show list`;$("sbody").hidden=state==="form";$("form").hidden=state!=="form";$("tabs").hidden=state==="form";if(state==="full")$("detail").hidden=true}
+const sheetState=()=>sheet.classList.contains("full")?"full":sheet.classList.contains("form")?"form":"peek";
+function closeDetail(){sel=null;$("detail").hidden=true;render();renderList()}
+function showDetail(id){
+ sel=id;const s=[...SEED,...community].find(x=>x.id===id);const d=$("detail");
+ if(!s){closeDetail();return}
+ const where=s.kind==="com"?(s.addr&&s.addr!=="Pinned on the map"?`${s.addr} ${city==="ldn"?"London":"New York"}`:`${s.lat},${s.lon}`):`${s.name.replace(" · "," ")} ${s.addr} ${city==="ldn"?"London":"New York"}`;
+ const own=s.kind==="com"&&mine.some(m=>m.id===s.id);
+ d.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(s.name)}</h3><span class="tag ${s.kind==="com"?"fill":""}">${esc(s.kind==="com"?s.sub||KIND.com:KIND[s.kind])}</span> ${s.precise?"":'<span class="tag soft">area pin</span>'}
+ <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}</dl>
+ <a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>${s.url&&/^https:\/\//.test(s.url)?`<a class="go ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Website</a>`:""}${own?'<button class="go ghost" id="rm">Remove my pin</button>':""}`;
+ d.hidden=false;render();renderList();
+}
+function focusOn(s){
+ const W=svg.clientWidth,H=svg.clientHeight,I=insets();
+ if(T.s<T.min*4.5){const [x,y]=scr(s.lon,s.lat);zoomAt(T.min*4.5/T.s,x,y)}
+ const [x2,y2]=scr(s.lon,s.lat),tx=I.l+(W-I.l-I.r)/2,ty=wide()?H*0.45:Math.max(70,(H-I.b-240)*0.6+40);
+ T.x+=tx-x2;T.y+=ty-y2;render();
+}
+function setCity(c){city=c;sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState())}
+function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
+// pan / zoom
+const ptrs=new Map();let moved=0,last=null,pinch=null;
+function zoomAt(f,cx,cy){const s=Math.max(T.min,Math.min(T.s*f,T.min*70));f=s/T.s;T.x=cx-(cx-T.x)*f;T.y=cy-(cy-T.y)*f;T.s=s;render()}
+svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;last=[e.offsetX,e.offsetY];if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+svg.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);
+ if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;moved=99;return}
+ const dx=e.offsetX-last[0],dy=e.offsetY-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=[e.offsetX,e.offsetY];if(moved>4){T.x+=dx;T.y+=dy;render()}});
+function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+ if(e.type==="pointerup"&&moved<=4&&ptrs.size===0){const g=e.target.closest&&e.target.closest(".pin[data-id]");
+  if(drop){const [lon,lat]=proj.inv([(e.offsetX-T.x)/T.s,(e.offsetY-T.y)/T.s]);draft={lon,lat};$("hint").hidden=true;$("form").classList.remove("placing");$("formnote").textContent="Placed. Tap again to move it.";checkForm();render()}
+  else if(g){if(sheetState()==="full")setSheet("peek");showDetail(g.dataset.id)}else if(sel)closeDetail();else if(sheetState()==="full")setSheet("peek")}
+ if(ptrs.size===1)last=[...ptrs.values()][0]}
+svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0015),e.offsetX,e.offsetY)},{passive:false});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".pin[data-id]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showDetail(g.dataset.id)}});
+$("zin").onclick=()=>zoomAt(1.6,svg.clientWidth/2,svg.clientHeight/2);
+$("zout").onclick=()=>zoomAt(1/1.6,svg.clientWidth/2,svg.clientHeight/2);
+$("zfit").onclick=fit;
+let lastW=0;new ResizeObserver(()=>{const w=svg.clientWidth;if(proj&&Math.abs(w-lastW)>40){lastW=w;homeView()}else render()}).observe(svg);
+// sheet handle: tap or swipe
+let hy=null;
+$("handle").addEventListener("pointerdown",e=>{hy=e.clientY});
+$("handle").addEventListener("pointerup",e=>{const dy=hy==null?0:e.clientY-hy;hy=null;const st=sheetState();if(st==="form")return;if(dy<-25)setSheet("full");else if(dy>25)setSheet("peek");else setSheet(st==="full"?"peek":"full")});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setTab(b.id==="t-com"?"com":"off")});
+$("city").addEventListener("change",e=>setCity(e.target.value));
+$("q").addEventListener("input",()=>{render();renderList()});
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const s=[...SEED,...community].find(x=>x.id===b.dataset.id);if(!s)return;setSheet("peek");showDetail(s.id);requestAnimationFrame(()=>setTimeout(()=>focusOn(s),wide()?0:260))});
+$("detail").addEventListener("click",async e=>{if(e.target.closest(".x"))closeDetail();if(e.target.id==="rm"){mine=mine.filter(m=>m.id!==sel);closeDetail();await saveMine()}});
+// about
+function setAbout(on){$("about").hidden=!on;$("infobtn").setAttribute("aria-expanded",on)}
+$("infobtn").onclick=()=>setAbout($("about").hidden);$("aboutx").onclick=()=>setAbout(false);
+$("srcs").innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
+$("mailaddr").textContent=CONTACT;
+$("copymail").onclick=async()=>{try{await navigator.clipboard.writeText(CONTACT);$("copymail").textContent="Copied"}catch(e){$("copymail").textContent="Select and copy"}};
+// pin your spot
+function setDrop(on){drop=on;$("pinbtn").setAttribute("aria-pressed",on);$("pinbtn").textContent=on?"Placing…":"+ Pin your spot";svg.classList.toggle("drop",on);
+ if(on){setAbout(false);if(tab!=="com")setTab("com");closeDetail();$("form").classList.toggle("placing",!draft);setSheet("form");$("hint").hidden=!!draft;$("f-status").textContent=canShare?"Everyone with the link will see it.":"Saved in this browser only for now."}
+ else{draft=null;$("hint").hidden=true;["f-name","f-addr","f-price","f-note"].forEach(i=>$(i).value="");$("formnote").textContent="Tap the map to place it.";$("form").classList.remove("placing");setSheet("peek");render()}}
+$("pinbtn").onclick=()=>setDrop(!drop);$("f-cancel").onclick=()=>setDrop(false);
+function checkForm(){$("f-save").disabled=!(draft&&$("f-name").value.trim())}
+$("f-name").addEventListener("input",checkForm);
+$("f-save").onclick=async()=>{
+ if(mine.length>=12){$("f-status").textContent="You've hit 12 pins. Remove one first.";return}
+ const p={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),city,name:$("f-name").value.trim().slice(0,50),addr:$("f-addr").value.trim().slice(0,80),sub:$("f-kind").value,price:$("f-price").value.trim().slice(0,30),note:$("f-note").value.trim().slice(0,90),lat:+draft.lat.toFixed(5),lon:+draft.lon.toFixed(5),t:Date.now()};
+ mine=[...mine,p];$("f-save").disabled=true;$("f-status").textContent="Saving…";
+ await saveMine();setDrop(false);showDetail(p.id);
+};
+// community data
+function norm(p,owner){if(!p||typeof p!=="object")return null;const lat=+p.lat,lon=+p.lon;if(!isFinite(lat)||!isFinite(lon)||(p.city!=="ldn"&&p.city!=="nyc"))return null;
+ return{id:String(p.id).slice(0,40),city:p.city,name:String(p.name||"Unnamed spot").slice(0,50),kind:"com",sub:String(p.sub||"").slice(0,30),addr:String(p.addr||"").slice(0,80)||"Pinned on the map",by:owner?"you":"someone",hours:"",price:String(p.price||"").slice(0,30),note:String(p.note||"").slice(0,90),lat,lon,precise:true,url:""}}
+function merge(){const ids=new Set(mine.map(m=>m.id));community=[...mine.map(m=>norm(m,1)),...shared.filter(s=>!ids.has(s.id))].filter(Boolean);renderList();render();if(sheetState()==="peek")setSheet("peek")}
+// shared pins via /api/pins (Cloudflare Pages Function + KV)
+let KEY="",serverOwn=new Set();
+try{KEY=localStorage.getItem("ctf-key")||"";if(!KEY){KEY=crypto.getRandomValues(new Uint32Array(4)).join("-");localStorage.setItem("ctf-key",KEY)}}catch(e){KEY="k"+Math.random().toString(36).slice(2)}
+function ownIds(){try{return new Set(JSON.parse(localStorage.getItem("ctf-own")||"[]"))}catch(e){return new Set()}}
+function keepOwn(s){try{localStorage.setItem("ctf-own",JSON.stringify([...s]))}catch(e){}}
+async function saveMine(){
+ merge();
+ const want=new Set(mine.map(m=>m.id));
+ for(const p of mine){if(serverOwn.has(p.id))continue;
+  try{const r=await fetch("/api/pins",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key:KEY,pin:p})});
+   if(r.ok){serverOwn.add(p.id)}else{const j=await r.json().catch(()=>({}));$("f-status").textContent=j.error||"Couldn't save that pin, try again later.";mine=mine.filter(m=>m.id!==p.id)}}
+  catch(e){$("f-status").textContent="Couldn't reach the server, try again.";mine=mine.filter(m=>m.id!==p.id)}}
+ for(const id of [...serverOwn]){if(want.has(id))continue;
+  try{const r=await fetch("/api/pins?id="+encodeURIComponent(id)+"&key="+encodeURIComponent(KEY),{method:"DELETE"});if(r.ok)serverOwn.delete(id)}catch(e){}}
+ keepOwn(serverOwn);merge();
+}
+async function loadPins(){
+ try{const r=await fetch("/api/pins",{cache:"no-store"});if(!r.ok)return;const j=await r.json();const own=ownIds();
+  shared=[];const mineNow=[];
+  (j.pins||[]).forEach(p=>{if(own.has(p.id)){mineNow.push(p)}else{const n=norm(p,0);if(n)shared.push(n)}});
+  serverOwn=new Set(mineNow.map(p=>p.id));mine=mineNow;canShare=true;merge();
+ }catch(e){}
+}
+async function initDb(){await loadPins();setInterval(()=>{if(!drop)loadPins()},60000)}
+setSheet("peek");
+fetch("geo.json").then(r=>r.json()).then(g=>{GEO=g;setCity(city);initDb()}).catch(()=>{$("hlabel").textContent="Map failed to load. Refresh to try again."});
+}
+</script>
+</body>
+</html>
