@@ -115,8 +115,8 @@ ul.list .a{color:var(--dim);font-size:13px}
 .mail{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .mail code{font:600 14px "Inter Tight",sans-serif;background:var(--bg);border:1px solid var(--line);padding:6px 10px;border-radius:8px;overflow-wrap:anywhere}
 @media(min-width:760px){
- header{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t c";padding:24px 28px 22px;gap:24px}
- h1{font-size:44px}h1 svg{width:38px;height:60px}
+ header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t c";padding:24px 28px 22px;gap:24px}
+ h1{font-size:clamp(32px,3.6vw,44px);overflow:hidden}h1 svg{width:38px;height:60px}
  .ctrls{justify-content:flex-end}
  .sheet{left:16px;right:auto;bottom:16px;width:400px;border:1px solid var(--ink);border-radius:10px;--peek:104px}
  .sheet.full{height:calc(100% - 32px)}
@@ -413,14 +413,14 @@ function focusOn(s){
 function setCity(c){city=c;sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState())}
 function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
 // pan / zoom
-const ptrs=new Map();let moved=0,last=null,pinch=null;
+const ptrs=new Map();let moved=0,last=null,pinch=null;let downT=null;
 function zoomAt(f,cx,cy){const s=Math.max(T.min,Math.min(T.s*f,T.min*70));f=s/T.s;T.x=cx-(cx-T.x)*f;T.y=cy-(cy-T.y)*f;T.s=s;render()}
-svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;last=[e.offsetX,e.offsetY];if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
+svg.addEventListener("pointerdown",e=>{downT=e.target;svg.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);moved=0;last=[e.offsetX,e.offsetY];if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])}}});
 svg.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.offsetX,e.offsetY]);
  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;moved=99;return}
  const dx=e.offsetX-last[0],dy=e.offsetY-last[1];moved+=Math.abs(dx)+Math.abs(dy);last=[e.offsetX,e.offsetY];if(moved>4){T.x+=dx;T.y+=dy;render()}});
 function up(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
- if(e.type==="pointerup"&&moved<=4&&ptrs.size===0){const g=e.target.closest&&e.target.closest(".pin[data-id]");
+ if(e.type==="pointerup"&&moved<=4&&ptrs.size===0){const tg=downT||e.target;const g=tg.closest&&tg.closest(".pin[data-id]");
   if(drop){const [lon,lat]=proj.inv([(e.offsetX-T.x)/T.s,(e.offsetY-T.y)/T.s]);draft={lon,lat};$("hint").hidden=true;$("form").classList.remove("placing");$("formnote").textContent="Placed. Tap again to move it.";checkForm();render()}
   else if(g){if(sheetState()==="full")setSheet("peek");showDetail(g.dataset.id)}else if(sel)closeDetail();else if(sheetState()==="full")setSheet("peek")}
  if(ptrs.size===1)last=[...ptrs.values()][0]}
