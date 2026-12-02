@@ -10,7 +10,7 @@ async function hash(s) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, "0")).join("");
 }
-const validId = i => typeof i === "string" && /^((ldn|man|liv|edi|bri|nyc|la|chi)-[a-z0-9-]{1,70}|c[a-z0-9]{3,40})$/.test(i);
+const validId = i => typeof i === "string" && /^((ldn|man|liv|edi|nyc|la|chi)-[a-z0-9-]{1,70}|c[a-z0-9]{3,40})$/.test(i);
 
 export async function onRequestGet({ env }) {
   const reports = [], paid = [];
