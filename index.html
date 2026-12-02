@@ -134,7 +134,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
 .flake[aria-pressed=true]{background:#4a7fb5;border-color:#4a7fb5;color:#fff;box-shadow:0 0 0 3px #4a7fb533}
 @media(prefers-reduced-motion:no-preference){.flake[aria-pressed=true] svg{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 .snow{position:fixed;inset:0;z-index:50;pointer-events:none}
-@media(max-width:430px){.ctrls{gap:7px}.city select{padding-right:30px;padding-left:12px;font-size:15px}.city::after{right:12px}.pinbtn{padding:8px 12px;font-size:15px}.info,.flake{width:38px;height:38px}}
+@media(max-width:430px){.ctrls{gap:7px}.city select{padding-right:28px;padding-left:12px;font-size:15px;max-width:122px;text-overflow:ellipsis}.city::after{right:12px}.pinbtn{padding:8px 12px;font-size:15px}.info,.flake{width:38px;height:38px}}
 /* info panel */
 .about{position:absolute;right:10px;top:10px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 40px #0003;z-index:7;font-size:14px}
 .about h2{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
@@ -164,7 +164,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
  <header>
   <div class="brand"><h1><svg viewBox="-10 -33 20 34" aria-hidden="true"><defs><radialGradient id="bulb"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs><path id="logoTree" fill="#1d6b3a"/><g><circle class="tw" cx="0" cy="-30.5" r="3.2" fill="url(#bulb)"/><circle class="tw" cx="2.4" cy="-20.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-3.4" cy="-13.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="3.6" cy="-8" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-5.6" cy="-4" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="1" cy="-15.5" r="1.4" fill="#e0453b"/></g></svg>Christmas Tree Finder</h1><p class="cd" id="cd"></p></div>
   <div class="ctrls">
-   <label class="city"><span hidden>City</span><select id="city" aria-label="City"><option value="ldn">London</option><option value="nyc">New York</option></select></label>
+   <label class="city"><span hidden>City</span><select id="city" aria-label="City"><optgroup label="UK"><option value="ldn">London</option><option value="man">Manchester</option><option value="liv">Liverpool</option><option value="edi">Edinburgh</option><option value="bri">Brighton</option></optgroup><optgroup label="US"><option value="nyc">New York</option><option value="la">Los Angeles</option><option value="chi">Chicago</option></optgroup></select></label>
    <button class="pinbtn" id="pinbtn" aria-pressed="false">+ Pin your spot</button>
    <button class="info" id="infobtn" aria-label="About and sources" aria-expanded="false">i</button>
    <button class="flake" id="snowbtn" aria-pressed="false" aria-label="Make it snow" title="Let it snow"><svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g id="arm"><path d="M0-10V10M0-7l-2.6-2.6M0-7l2.6-2.6M0-3.6l-1.8-1.8M0-3.6l1.8-1.8M0 7l-2.6 2.6M0 7l2.6 2.6M0 3.6l-1.8 1.8M0 3.6l1.8 1.8"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/></g></svg></button>
@@ -196,7 +196,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
   <div class="about" id="guide" hidden role="region" aria-label="Which tree to buy">
    <button class="x" id="guidex" aria-label="Close">×</button>
    <h2>Which tree?</h2>
-   <p style="margin:0">The main kinds you'll find at a London pitch or a New York corner, and what each is good for.</p>
+   <p style="margin:0">The main kinds you'll find on a UK pitch or a US corner lot, and what each is good for.</p>
    <dl class="species" id="species"></dl>
    <h4>Before you buy</h4>
    <ul><li>Measure your ceiling and take off about 30cm (1ft) for the stand and the star.</li><li>Run a branch through your hand. A fresh tree keeps its needles. If they rain down, walk on.</li><li>Ask for a fresh cut off the base, then get it into water within a few hours.</li><li>Water daily, often a litre or more at first, and keep it away from radiators.</li><li>Ask the seller if they'll net it. It makes the walk home far easier.</li></ul>
@@ -204,13 +204,13 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
   <div class="about" id="about" hidden role="region" aria-label="About">
    <button class="x" id="aboutx" aria-label="Close">×</button>
    <h2>About this map</h2>
-   <p style="margin:0">Real places to buy a real tree in London and New York, compiled 1–2 December 2026, plus spots people pin themselves.</p>
+   <p style="margin:0">Real places to buy a real tree in London, Manchester, Liverpool, Edinburgh, Brighton, New York, Los Angeles and Chicago, compiled 1–2 December 2026, plus spots people pin themselves.</p>
    <h4>How to read it</h4>
    <ul><li>Dark green trees sit at a street address. Light green trees are pop-ups listed only by park or neighbourhood.</li><li>Hours and prices only appear where a seller or guide published them. Anything marked with an earlier year comes from that season.</li><li>Pop-up pitches move year to year. Check before you travel.</li><li>Community pins come from people using this page and aren't checked.</li></ul>
    <h4>Sources</h4>
    <ul id="srcs"></ul>
    <h4>Map</h4>
-   <p style="margin:0">Borough boundaries: NYC Department of City Planning (via dwillis/nyc-maps) and London borough outlines (via housequest-data on GitHub).</p>
+   <p style="margin:0">Borough boundaries: NYC Department of City Planning (via dwillis/nyc-maps) and London borough outlines (via housequest-data on GitHub). UK ward and district outlines: ONS boundaries via martinjc/UK-GeoJSON. Chicago neighbourhoods via blackmad/neighborhoods. Los Angeles County neighbourhoods via Code for Germany's click_that_hood.</p>
    <h4>Spotted a mistake?</h4>
    <div class="mail"><code id="mailaddr"></code><button class="go ghost" id="copymail" style="min-height:34px;padding:4px 12px">Copy</button></div>
   </div>
@@ -387,7 +387,80 @@ const RAW=[
 ["nyc", "Jubilee Marketplace", "store", 40.7322, -73.9584, "145 West St at India St, Greenpoint", "Store hours; 2026 not confirmed", "Trees outside the grocery", "https://greenpointers.com/?p=155943", 1],
 ["nyc", "Egan Acres Tree Farm", "lot", 40.8812, -73.9049, "314 W 231st St, Riverdale, Bronx", "Call 914-804-8981", "Precut and living trees, wreaths", "https://www.pickyourownchristmastree.org/NYxmasli.php", 1],
 ["ldn", "Greenwich Christmas Trees", "lot", 51.479, -0.0118, "Straightsmouth & Roan St, Greenwich, SE10", "Check dates; also delivers to SE postcodes", "", "https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/", 1],
-["ldn", "Hillingdon Rural Activities Garden Centre", "gc", 51.5265, -0.4605, "West Drayton Rd, Hillingdon, UB8 3JZ", "9am–4pm daily from early Dec (council listing)", "Council-run garden centre", "https://www.hillingdon.gov.uk/christmas-trees", 1]
+["ldn", "Hillingdon Rural Activities Garden Centre", "gc", 51.5265, -0.4605, "West Drayton Rd, Hillingdon, UB8 3JZ", "9am–4pm daily from early Dec (council listing)", "Council-run garden centre", "https://www.hillingdon.gov.uk/christmas-trees", 1],
+["man", "Hulme Community Garden Centre", "gc", 53.46479, -2.24845, "28 Old Birley St, Hulme, M15 5RG", "From 25 Nov", "Noble, Nordmann and Fraser firs, Scottish grown", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-manchester/", 1],
+["man", "Woodheys Christmas Trees", "lot", 53.41334, -2.33791, "299 Washway Rd, Sale, M33 4EE", "Daily in season", "Korean fir to Scotch pine; delivery around South Manchester", "https://manchesterwire.co.uk/guide/the-best-christmas-tree-farms-around-greater-manchester/", 1],
+["man", "The Dunham Barn", "farm", 53.3896, -2.4007, "Dog Farm, School Lane, Dunham Massey, Altrincham", "From mid Nov", "Extra large trees available", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-manchester/", 0],
+["man", "Chorlton Nursery", "gc", 53.44004, -2.28515, "18a Vicars Rd, Chorlton", "Wed–Sun; 2026 dates not confirmed", "", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-manchester/", 1],
+["man", "Heaton Park Garden Centre · Christmas Tree Land", "gc", 53.53462, -2.25609, "Heaton Park", "Late Nov to Christmas; 2026 not confirmed", "Delivery £5", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-manchester/", 0],
+["man", "J. Parker's Garden Centre, Daisy Nook", "gc", 53.5124, -2.127, "Stannybrook Rd, Failsworth, M35 9WJ", "2026 to be confirmed", "", "https://www.goingonanadventure.co.uk/where-to-buy-a-real-christmas-tree-in-manchester/", 0],
+["man", "Christmas Trees Manchester (Northern Flower)", "store", 53.4811, -2.22604, "83 Ducie St, M1 2JQ", "Earlier listing; check 2026", "Free delivery across Greater Manchester", "https://secretmanchester.com/buy-christmas-trees-manchester/", 1],
+["man", "Pines Farm (Paul Haley Christmas Trees)", "farm", 53.61885, -2.39636, "570 Bradshaw Rd, Bolton, BL2 4JP", "From late Nov", "Call 07803 827454", "https://manchesterwire.co.uk/guide/the-best-christmas-tree-farms-around-greater-manchester/", 1],
+["man", "Ivy Cottage Tree Farm", "farm", 53.32431, -2.25168, "45 Racecourse Rd, Wilmslow, SK9 5LG", "Daily until Christmas Eve", "Pick from the field, pre-cut or potted", "https://manchesterwire.co.uk/guide/the-best-christmas-tree-farms-around-greater-manchester/", 1],
+["man", "Kenyon Hall Farm", "farm", 53.4517, -2.57339, "Winwick Lane, Croft, Warrington, WA3 7ED", "Daily 9am–5pm (2024)", "Indoor stock, shop and café", "https://manchesterwire.co.uk/guide/the-best-christmas-tree-farms-around-greater-manchester/", 1],
+["liv", "Christmas Trees Liverpool (Passion for Flowers)", "store", 53.3812, -2.944, "146 Aigburth Rd, Aigburth, L17 7PR", "Ordering open; collection or delivery", "Nordmann and Fraser firs; same-day delivery most of Liverpool", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-liverpool/", 0],
+["liv", "Booker Flowers & Gifts", "store", 53.36884, -2.91071, "7 Booker Ave, Allerton, L18 4QY", "In season (2025 listing)", "Nordmann firs 4–8ft", "https://liverpoolnoise.com/?p=51506", 1],
+["liv", "Dobbies Speke", "gc", 53.34704, -2.86646, "1a Speke Hall Ave, L24 1UX", "Store hours", "Premium Nordmann from £24.99 (Dobbies 2026 range)", "https://www.dobbies.com/christmas/our-real-tree-range", 1],
+["liv", "Woolton Farm Shop", "farm", 53.37508, -2.86466, "James Rd, off Woolton St, L25 5QA", "From 28 Nov (2025 date)", "Trees from 4ft", "https://liverpoolnoise.com/?p=51506", 1],
+["liv", "Whitakers Garden Centre", "gc", 53.42394, -2.80382, "Manchester Rd, Prescot, L34 5UD", "Store hours", "", "https://liverpoolnoise.com/?p=51506", 1],
+["liv", "Gordale Garden Centre", "gc", 53.28215, -3.01785, "Chester High Rd, Neston, CH64 8TF", "Store hours", "", "https://liverpoolnoise.com/?p=51506", 1],
+["liv", "Wright's Christmas Trees", "lot", 53.56, -3.06, "1 Lord Sefton Way, Formby, L37 5AA", "Through December", "", "https://liverpoolnoise.com/?p=51506", 0],
+["liv", "Rainfords Christmas Tree Land", "farm", 53.46248, -2.79703, "Catchdale Moss Lane, Eccleston, WA10 5QG", "1 Nov–23 Dec; Mon–Sat 10am–5pm, Sun 10am–4pm", "", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-liverpool/", 1],
+["liv", "Bridge Farm Christmas Trees", "farm", 53.51577, -2.78419, "News Lane, Rainford, WA11 7JT", "In season", "Choose your tree on the farm", "https://liverpoolnoise.com/?p=51506", 1],
+["liv", "Giltrees Christmas Trees", "farm", 53.5357, -2.85073, "26 Liverpool Rd, Bickerstaffe, L39 0EG", "From 25 Nov; Mon–Thu 8am–6pm, Fri–Sat 8am–7pm, Sun 9am–5pm", "", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-liverpool/", 1],
+["liv", "Benty Farm Tea Rooms", "farm", 53.35447, -3.13135, "3A School Lane, Thurstaston, CH61 0HH", "From 26 Nov", "", "https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-liverpool/", 1],
+["edi", "Caring Christmas Trees · Bonnington Road", "lot", 55.97153, -3.17699, "65 Bonnington Rd, Leith, EH6 5JQ", "16 Nov–23 Dec; Mon–Fri 10am–4pm", "From £40; all profits to Bethany Christian Trust", "https://www.caringchristmastrees.com/collection-locations", 1],
+["edi", "Caring Christmas Trees · Asda Chesser", "lot", 55.92974, -3.25078, "Asda, Chesser Ave, EH14 1TB", "Pre-order pickup 4, 5 and 12 Dec", "From £40", "https://www.caringchristmastrees.com/collection-locations", 1],
+["edi", "Caring Christmas Trees · Cameron Toll", "lot", 55.92712, -3.16438, "Cameron Toll Shopping Centre (taxi rank), Lady Rd", "Pre-order pickup 4, 5 and 12 Dec", "From £40", "https://www.caringchristmastrees.com/collection-locations", 1],
+["edi", "Caring Christmas Trees · St Stephen's Comely Bank", "mkt", 55.9589, -3.2218, "St Stephen's Comely Bank Church", "Pickup 4, 5, 12 Dec; Christmas market Fri 4 Dec 4–7pm, Sat 5 Dec 10am–2pm", "From £40", "https://www.caringchristmastrees.com/collection-locations", 0],
+["edi", "Caring Christmas Trees · Portobello", "lot", 55.95071, -3.10888, "St Mark's Church, 287 Portobello High St", "Pre-order pickup 5 Dec", "From £40", "https://www.caringchristmastrees.com/collection-locations", 1],
+["edi", "CrimboTrees", "lot", 55.9387, -3.25209, "The Jenners Depository, 140 Balgreen Rd, EH12 5XQ", "Check 2026 dates", "Nordmann and Norway spruce, 4–10ft", "https://list.co.uk/news/2032/where-to-buy-christmas-trees-in-edinburgh-and-glasgow", 1],
+["edi", "Real Christmas Trees, Mayfield Road", "lot", 55.93027, -3.17631, "64 Mayfield Rd, EH9", "Check 2026 dates", "Yard running since 1985", "https://www.inkl.com/news/real-christmas-trees-in-edinburgh-eight-places-selling-and-delivering-this-year", 1],
+["edi", "Off Yer Tree", "lot", 55.93857, -3.22935, "51 Gorgie Rd", "Check 2026 dates", "", "https://www.inkl.com/news/real-christmas-trees-in-edinburgh-eight-places-selling-and-delivering-this-year", 1],
+["edi", "JDS · The Christmas Hut", "lot", 55.8597, -3.1983, "Midlothian Innovation Centre, Roslin, EH25 9RE", "Collection in season", "Nordmann 4ft £50, 6ft £72, 8ft £92, 9ft £113 (2026)", "https://www.jdsgardening.co.uk/christmas-trees.html", 0],
+["edi", "Dobbies Edinburgh", "gc", 55.89529, -3.09894, "Melville Nursery, Lasswade, EH18 1AZ", "Store hours", "Premium Nordmann from £24.99 (Dobbies 2026 range)", "https://www.dobbies.com/christmas/our-real-tree-range", 1],
+["edi", "Conifox Christmas Trees", "farm", 55.95204, -3.39465, "Conifox, Kirkliston", "Check 2026 dates", "Next to Edinburgh Airport", "https://list.co.uk/news/2032/where-to-buy-christmas-trees-in-edinburgh-and-glasgow", 1],
+["bri", "The Xmas Tree Boys", "lot", 50.81729, -0.12259, "Pitch outside Concorde 2, Madeira Drive", "21 Nov–20 Dec", "Trees from £55; delivery £10", "https://brightoninsider.com/things-to-do/shopping/brighton-christmas-guide/", 1],
+["bri", "Brighton Open Market", "mkt", 50.8314, -0.1381, "Marshalls Row, London Rd, BN1 4JU", "Christmas market every weekend to Christmas", "Trees on sale with the market", "https://marleydizney.substack.com/p/this-week-in-brighton-wreaths-markets", 1],
+["bri", "Sussex Christmas Barn", "farm", 50.9536, 0.03684, "Gipps Farm, Barcombe, BN8 5EH", "30 Oct–20 Dec", "Nordmann, Norway spruce, blue spruce, pot-grown", "https://brightoninsider.com/things-to-do/shopping/brighton-christmas-guide/", 1],
+["la", "Mr. Jingles · Original Farmers Market", "lot", 34.07193, -118.36027, "6333 W 3rd St, 90036", "From 21 Nov", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Mr. Jingles · Hollywood", "lot", 34.1035, -118.3388, "1841 N Highland Ave", "From 21 Nov; daily 9am–10pm (earlier season)", "", "https://www.timeout.com/los-angeles/things-to-do/where-to-buy-christmas-trees-in-los-angeles", 1],
+["la", "Mr. Jingles · Woodland Hills", "lot", 34.18121, -118.6057, "6100 Topanga Canyon Blvd", "From 21 Nov; daily 10am–9pm (earlier season)", "", "https://www.timeout.com/los-angeles/things-to-do/where-to-buy-christmas-trees-in-los-angeles", 1],
+["la", "Mr. Jingles · Torrance", "lot", 33.87037, -118.34371, "17520 Prairie Ave, Torrance", "From 21 Nov; daily 10am–9pm (earlier season)", "", "https://www.timeout.com/los-angeles/things-to-do/where-to-buy-christmas-trees-in-los-angeles", 1],
+["la", "Mr. Jingles · Westwood", "lot", 34.05693, -118.4426, "1300 Westwood Blvd", "From 21 Nov", "", "https://www.cbsnews.com/losangeles/news/where-to-get-christmas-trees-in-los-angeles", 1],
+["la", "Mr. Greentrees", "lot", 34.09072, -118.3879, "8950 Sunset Blvd, West Hollywood", "25 Nov–24 Dec; 9am–9pm", "Firs 3–18ft", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Shawn's Christmas Trees", "lot", 33.98142, -118.39191, "6229 Bristol Pkwy, Culver City", "From 27 Nov; daily 10am–9pm", "Westside delivery and removal", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Santa Monica Troop 2 Tree Lot", "lot", 34.02208, -118.46428, "2412 Pico Blvd, Santa Monica", "From 27 Nov; Mon–Fri 10am–9pm, Sat–Sun 9am–9pm", "Scout fundraiser", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Santa & Sons", "lot", 34.17205, -118.41432, "12901 Burbank Blvd, Valley Glen", "From 25 Nov", "Free local delivery on qualifying online orders", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Tina's Trees · Sherman Oaks", "lot", 34.15658, -118.43113, "4725 Woodman Ave, Sherman Oaks", "From 27 Nov", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Tina's Trees · Calabasas", "lot", 34.157, -118.6401, "25600 Calabasas Rd, Calabasas", "From 27 Nov", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 0],
+["la", "Holt Family Christmas Trees", "lot", 34.186, -118.5714, "6400 Winnetka Ave, Woodland Hills", "From 23 Nov", "Big trees by appointment", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 0],
+["la", "Burbank Y Service Club Tree Lot", "lot", 34.1813, -118.3077, "321 E Magnolia Blvd, Burbank", "27 Nov–19 Dec; Mon–Thu 12–9pm, Fri–Sun 10am–9pm", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Santa & Mikey's · Pasadena", "lot", 34.14611, -118.08852, "2990 E Colorado Blvd, Pasadena", "2026 details to come", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Mount Eagle Christmas Tree Lot", "lot", 34.12157, -118.22543, "4160 Eagle Rock Blvd", "Open now; 10am–10pm", "Stand and bowl included", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Hermosa Beach Kiwanis Tree Lot", "lot", 33.86448, -118.39475, "710 Pier Ave, Hermosa Beach", "27 Nov–23 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Armstrong Garden Centers · Santa Monica", "gc", 34.0335, -118.479, "3226 Wilshire Blvd, Santa Monica", "Check tree arrivals", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
+["la", "Wilshire Rotary Christmas Tree Lot", "lot", 34.08079, -118.32356, "568 N Larchmont Blvd", "Day after Thanksgiving; daily 9am–9pm (2025)", "Local delivery available", "https://issuu.com/larchmontchronicle/docs/lc_section_one_12_2025", 1],
+["la", "Chauvet Tree Farms · Olympic", "lot", 34.0595, -118.37467, "6739 W Olympic Blvd (at La Cienega)", "Check 2026 dates", "", "https://mapquest.com/us/california/chauvet-tree-farms-420726490", 1],
+["la", "Chauvet Tree Farms · Pico", "lot", 34.0383, -118.4325, "11001 W Pico Blvd", "Check 2026 dates", "", "https://startpage.mapquest.com/us/california/best-christmas-trees-chauvet-tree-farms-425319912", 1],
+["chi", "Ivy's Christmas Trees", "lot", 41.94347, -87.65508, "1013 W Roscoe St, Lakeview", "Mon–Fri 12–7pm, Sat 10am–7pm, Sun 10am–6pm", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Logan Square", "lot", 41.92481, -87.68882, "2429 W Fullerton Ave", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Lincoln Square", "lot", 41.96464, -87.68616, "4560 N Lincoln Ave (Daily Bar & Grill patio)", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Lakeview East", "lot", 41.94149, -87.64514, "3252 N Broadway (Nettelhorst School)", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Roscoe Village", "lot", 41.93916, -87.67538, "3149 N Wolcott Ave (Jahn School)", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · West Town", "lot", 41.88909, -87.66697, "415 N Ashland Ave", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Old Town", "lot", 41.9085, -87.65183, "1501 N Kingsbury St (iO Theater patio)", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chicago's Christmas Trees · Niles", "lot", 42.04319, -87.82745, "8901 N Milwaukee Ave, Niles", "Daily 10am–8pm, Thanksgiving to about 22 Dec", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Gethsemane Garden Center", "gc", 41.98657, -87.66914, "5739 N Clark St, Andersonville", "Trees from November", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Farmers Market Garden Center", "gc", 41.95582, -87.72208, "4110 N Elston Ave", "Check tree arrivals", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Adams & Son & Daughter Gardens", "gc", 41.90091, -87.69668, "1057 N California Ave", "Check tree arrivals", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Tallgrass Garden (Christy Webber)", "gc", 41.89542, -87.69811, "2833 W Chicago Ave", "Check tree arrivals", "Michigan-grown trees", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Sprout Home", "store", 41.89536, -87.67683, "745 N Damen Ave", "Store hours", "Delivery quoted by ZIP", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Superior Evergreens", "lot", 41.93804, -87.8258, "7950 W Belmont Ave", "Daily 9am–8pm through Christmas Eve", "Trees 2–20ft", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "L&M Tree and Wreath", "lot", 41.97539, -87.74982, "4855 W Foster Ave", "27 Nov–20 Dec; Mon–Fri 9am–8pm, Sat–Sun 8am–8pm", "", "https://www.chicagoareachristmastree.com/illinois-locations.php", 1],
+["chi", "Meinke Garden Center", "gc", 42.01121, -87.77221, "5803 W Touhy Ave, Niles", "Check tree arrivals", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Sandhill Christmas Trees", "lot", 41.89394, -87.80372, "1117 Chicago Ave, Oak Park", "9am–9pm, closed Tuesdays", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1],
+["chi", "Chalet Home + Garden", "gc", 42.08044, -87.75398, "3132 Lake Ave, Wilmette", "Trees in now", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago", 1]
 ];
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
 const SEED=RAW.map((r,i)=>({id:r[0]+"-"+slug(r[1]),city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9]}));
@@ -395,8 +468,18 @@ const PRICE={
  ldn:{big:"£85",lbl:"6ft Nordmann fir, Pines and Needles list price (2026)",rows:[["6ft value Nordmann, Pines and Needles","£59"],["7ft premium Nordmann, Pines and Needles","£110"],["9ft premium Nordmann, Pines and Needles","£175"]]},
  nyc:{big:"$129–$245",lbl:"6–7ft fir at NYC stands, as reported",rows:[["6ft, Greg's Trees McCarren Park","$129"],["7ft Fraser, Urban Garden Center (2025)","$175"],["7ft Fraser, SoHo Trees (2025)","$200"],["Upper West Side 6–7ft range","$90–$200"]]}
 };
+const CITIES={
+ ldn:{n:"London",tz:"Europe/London",cur:"£",b:[51.25,51.72,-0.56,0.36],home:{lat:51.505,lon:-0.115,z:[2.1,1.5]}},
+ man:{n:"Manchester",tz:"Europe/London",cur:"£",b:[53.30,53.70,-2.75,-1.90],home:{lat:53.47,lon:-2.25,z:[2.0,1.5]}},
+ liv:{n:"Liverpool",tz:"Europe/London",cur:"£",b:[53.25,53.62,-3.20,-2.65],home:{lat:53.41,lon:-2.93,z:[1.5,1.15]}},
+ edi:{n:"Edinburgh",tz:"Europe/London",cur:"£",b:[55.82,56.00,-3.50,-3.00],home:{lat:55.94,lon:-3.20,z:[1.4,1.05]}},
+ bri:{n:"Brighton",tz:"Europe/London",cur:"£",b:[50.78,50.98,-0.30,0.08],home:{lat:50.84,lon:-0.15,z:[1.2,1.0]}},
+ nyc:{n:"New York",tz:"America/New_York",cur:"$",b:[40.45,40.95,-74.3,-73.65],home:{lat:40.725,lon:-73.975,z:[2.6,1.8]}},
+ la:{n:"Los Angeles",tz:"America/Los_Angeles",cur:"$",b:[33.70,34.35,-118.80,-117.95],home:{lat:34.07,lon:-118.33,z:[2.4,1.7]}},
+ chi:{n:"Chicago",tz:"America/Chicago",cur:"$",b:[41.64,42.10,-87.95,-87.52],home:{lat:41.92,lon:-87.68,z:[1.9,1.4]}}
+};
 const CONTACT="hello@findmychristmastree.com";
-const SOURCES=[["Time Out London","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london"],["Secret London","https://secretldn.com/where-to-buy-a-christmas-tree-in-london/"],["What The Redhead Said","https://whattheredheadsaid.com/christmas-trees-in-london/"],["Londonist","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london"],["Pines and Needles","https://www.pinesandneedles.com/pages/christmas-trees-near-me"],["Secret NYC","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/"],["Time Out New York","https://www.timeout.com/newyork/shopping/every-christmas-tree-store-worth-going-to-in-nyc"],["amNY","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/"],["Greg's Trees","https://www.gregstrees.com/"],["ABC7 New York","https://abc7ny.com/post/christmas-tree-shopping-around-nyc-prices-real-trees-holiday-season/18236427/"],["Gothamist","https://gothamist.com/"],["West Side Rag","https://www.westsiderag.com/"],["Greenpointers","https://greenpointers.com/"],["StreetEasy","https://streeteasy.com/blog/christmas-trees-nyc-best-cheapest/"],["Tribeca Citizen","https://tribecacitizen.com/"],["Roam Recs NYC 2026 guide","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-nyc"],["Shoots and Leaves","https://christmastrees.london/"],["Mistletoe & Pine","https://mistletoeandpine.co.uk/locations/"],["NYC Tree Shop","https://www.nyctreeshop.com/"],["Tree Riders NYC","https://www.treeridersnyc.com/"],["Greenpoint Trees","https://greenpointtrees.nyc/retail-locations/"],["Foley Firs","https://www.foleyfirs.com/contact"],["Roman Road LDN","https://romanroadlondon.com/where-to-buy-christmas-trees-in-east-london"],["Hackney City Farm","https://hackneycityfarm.co.uk/"],["The Curious Uptowner","https://www.thecuriousuptowner.com/post/here-s-where-to-buy-a-christmas-tree-in-harlem-and-beyond"],["London The Inside","https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/"],["Hillingdon Council","https://www.hillingdon.gov.uk/christmas-trees"]];
+const SOURCES=[["Time Out London","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london"],["Secret London","https://secretldn.com/where-to-buy-a-christmas-tree-in-london/"],["What The Redhead Said","https://whattheredheadsaid.com/christmas-trees-in-london/"],["Londonist","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london"],["Pines and Needles","https://www.pinesandneedles.com/pages/christmas-trees-near-me"],["Secret NYC","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/"],["Time Out New York","https://www.timeout.com/newyork/shopping/every-christmas-tree-store-worth-going-to-in-nyc"],["amNY","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/"],["Greg's Trees","https://www.gregstrees.com/"],["ABC7 New York","https://abc7ny.com/post/christmas-tree-shopping-around-nyc-prices-real-trees-holiday-season/18236427/"],["Gothamist","https://gothamist.com/"],["West Side Rag","https://www.westsiderag.com/"],["Greenpointers","https://greenpointers.com/"],["StreetEasy","https://streeteasy.com/blog/christmas-trees-nyc-best-cheapest/"],["Tribeca Citizen","https://tribecacitizen.com/"],["Roam Recs NYC 2026 guide","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-nyc"],["Shoots and Leaves","https://christmastrees.london/"],["Mistletoe & Pine","https://mistletoeandpine.co.uk/locations/"],["NYC Tree Shop","https://www.nyctreeshop.com/"],["Tree Riders NYC","https://www.treeridersnyc.com/"],["Greenpoint Trees","https://greenpointtrees.nyc/retail-locations/"],["Foley Firs","https://www.foleyfirs.com/contact"],["Roman Road LDN","https://romanroadlondon.com/where-to-buy-christmas-trees-in-east-london"],["Hackney City Farm","https://hackneycityfarm.co.uk/"],["North West for Kids (Manchester, Liverpool)","https://northwestforkids.co.uk/where-to-buy-a-real-christmas-tree-manchester/"],["Manchester Wire","https://manchesterwire.co.uk/guide/the-best-christmas-tree-farms-around-greater-manchester/"],["Liverpool Noise","https://liverpoolnoise.com/?p=51506"],["Caring Christmas Trees","https://www.caringchristmastrees.com/collection-locations"],["Edinburgh Evening News","https://www.edinburghnews.scotsman.com/"],["The List","https://list.co.uk/news/2032/where-to-buy-christmas-trees-in-edinburgh-and-glasgow"],["JDS Gardening","https://www.jdsgardening.co.uk/christmas-trees.html"],["Brighton Insider","https://brightoninsider.com/things-to-do/shopping/brighton-christmas-guide/"],["Roam Recs Los Angeles 2026","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles"],["Roam Recs Chicago 2026","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-chicago"],["L&M Tree and Wreath","https://www.chicagoareachristmastree.com/illinois-locations.php"],["Larchmont Chronicle","https://issuu.com/larchmontchronicle/docs/lc_section_one_12_2025"],["Time Out Los Angeles","https://www.timeout.com/los-angeles/things-to-do/where-to-buy-christmas-trees-in-los-angeles"],["Dobbies","https://www.dobbies.com/christmas/our-real-tree-range"],["The Curious Uptowner","https://www.thecuriousuptowner.com/post/here-s-where-to-buy-a-christmas-tree-in-harlem-and-beyond"],["London The Inside","https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/"],["Hillingdon Council","https://www.hillingdon.gov.uk/christmas-trees"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const svg=$("map"),world=$("world"),pinsG=$("pins"),labelsG=$("labels"),sheet=$("sheet");
@@ -404,7 +487,7 @@ const TREE="M0,-30 Q1.6,-22 4.8,-19 L1.9,-19.6 Q3.4,-13.5 6.8,-10 L2.7,-10.6 Q4.
 $("logoTree").setAttribute("d",TREE);
 let tab="off",GEO=null,city="ldn",filter="all",sel=null,drop=false,draft=null,community=[],mine=[],shared=[],myId=null,db=null,canShare=false,NUM={};
 let T={s:1,x:0,y:0,min:1},proj=null;
-try{const c=localStorage.getItem("ctf-city");if(c==="nyc"||c==="ldn")city=c}catch(e){}
+try{const c=localStorage.getItem("ctf-city");if(CITIES[c])city=c}catch(e){}
 $("city").value=city;
 const wide=()=>window.innerWidth>=760;
 function insets(){return wide()?{l:432,b:16,t:16,r:64}:{l:12,b:114,t:12,r:12}}
@@ -415,8 +498,8 @@ function makeProj(){
  const k=Math.cos((y0+y1)/2*Math.PI/180),Y1=mY(y1);
  proj={k,x0,Y1,w:(x1-x0)*k,h:(Y1-mY(y0))*k,f:([lon,lat])=>[(lon-x0)*k*1000,(Y1-mY(lat))*k*1000],inv:([px,py])=>[px/1000/k+x0,mYi(Y1-py/1000/k)]};
 }
-const HOME={ldn:{lat:51.505,lon:-0.115,z:[2.1,1.5]},nyc:{lat:40.725,lon:-73.975,z:[2.6,1.8]}};
-function homeView(){fit();const h=HOME[city],[x,y]=scr(h.lon,h.lat),I=insets(),W=svg.clientWidth,H=svg.clientHeight;T.x+=I.l+(W-I.l-I.r)/2-x;T.y+=I.t+(H-I.t-I.b)/2-y;zoomAt(h.z[wide()?1:0],I.l+(W-I.l-I.r)/2,I.t+(H-I.t-I.b)/2)}
+
+function homeView(){fit();const h=CITIES[city].home,[x,y]=scr(h.lon,h.lat),I=insets(),W=svg.clientWidth,H=svg.clientHeight;T.x+=I.l+(W-I.l-I.r)/2-x;T.y+=I.t+(H-I.t-I.b)/2-y;zoomAt(h.z[wide()?1:0],I.l+(W-I.l-I.r)/2,I.t+(H-I.t-I.b)/2)}
 function drawWorld(){makeProj();world.innerHTML=GEO[city].map(([n,rings])=>`<path class="boro" d="${rings.map(r=>"M"+r.map(p=>proj.f(p).map(v=>v.toFixed(1)).join(",")).join("L")+"Z").join("")}"><title>${esc(n)}</title></path>`).join("");homeView()}
 function fit(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!proj)return;const I=insets();
@@ -434,7 +517,7 @@ function render(){
  if(!proj)return;
  world.setAttribute("transform",`translate(${T.x},${T.y}) scale(${T.s})`);
  const fs=T.s/T.min*0.7;
- labelsG.innerHTML=(city==="nyc"||fs>2)?GEO[city].map(([n,rings])=>{let best=rings[0];rings.forEach(r=>{if(r.length>best.length)best=r});let sx=0,sy=0;best.forEach(p=>{sx+=p[0];sy+=p[1]});const [x,y]=scr(sx/best.length,sy/best.length);return`<text class="blabel" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(n)}</text>`}).join(""):"";
+ labelsG.innerHTML=(GEO[city].length<=8||fs>(GEO[city].length>60?4:2))?GEO[city].map(([n,rings])=>{let best=rings[0];rings.forEach(r=>{if(r.length>best.length)best=r});let sx=0,sy=0;best.forEach(p=>{sx+=p[0];sy+=p[1]});const [x,y]=scr(sx/best.length,sy/best.length);return`<text class="blabel" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(n)}</text>`}).join(""):"";
  const items=visible().sort((a,b)=>(a.id===sel)-(b.id===sel)||b.lat-a.lat);
  const r=Math.min(1.25,(svg.clientWidth<600?0.62:0.85)+fs*0.07);
  pinsG.innerHTML=items.map(s=>{const [x,y]=scr(s.lon,s.lat);return`<g class="pin${s.precise?"":" area"}${s.kind==="com"?" com":""}${sel===s.id?" sel":""}" data-id="${esc(s.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r.toFixed(2)})" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/>${s.kind==="com"?'<circle class="bb" cx="2.6" cy="-7" r="1.9"/><circle class="bb" cx="-2" cy="-15" r="1.5"/>':""}${sel===s.id&&NUM[s.id]?`<text class="num" y="-4.5">${NUM[s.id]}</text>`:""}</g>`}).join("")+(me&&me.city===city?(()=>{const [x,y]=scr(me.lon,me.lat);return`<g class="me" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle class="halo" r="16"/><circle class="dot" r="6.5"/></g>`})():"")+(draft?(()=>{const [x,y]=scr(draft.lon,draft.lat);return`<g class="pin com sel" transform="translate(${x},${y}) scale(1.3)"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/></g>`})():"");
@@ -446,7 +529,7 @@ function renderList(){
  NUM={};items.forEach((s,i)=>NUM[s.id]=i+1);
  const nc=community.filter(s=>s.city===city).length,no=SEED.filter(s=>s.city===city).length;
  $("n-off").textContent=no;$("n-com").textContent=nc;
- $("list").innerHTML=items.map((s,i)=>`<li><button data-id="${esc(s.id)}" class="${sel===s.id?"sel":""}"><span class="i">${i+1}</span><span class="n">${esc(s.name)}${s.kind==="com"?' <span class="tag fill">'+esc(s.sub||"community")+'</span>':""}</span>${priceTag(s)?`<span class="p">${esc(priceTag(s))}</span>`:""}<span class="a">${esc(s.addr)}</span><span class="m">${walkTag(s)&&near?`<span class="walk">${esc(walkTag(s))}</span>`:""}${(()=>{const L=latest(s.id);return L?`<span class="st ${L.s}">${esc(STATUS[L.s])} · ${ago(L.t)}</span>`:""})()}<span>${esc(s.kind==="com"?(s.price?"Saw "+s.price:"Community pin"):KIND[s.kind])}</span>${(()=>{const o=openState(s);return o?`<span class="${o.open?"on":"off"}">${esc(o.open?(o.h24?"Open 24h":"Open now"):o.label)}</span>`:(hoursTag(s)?`<b>${esc(hoursTag(s))}</b>`:"")})()}${s.precise?"":"<span>Area pin</span>"}</span></button></li>`).join("")||(tab==="com"&&!$("q").value?`<li class="sec note">No community pins in ${city==="ldn"?"London":"New York"} yet. Know a bodega, corner shop or street stand selling trees? Tap <b>+ Pin your spot</b>.</li>`:`<li class="sec note">${fOpen||f24?"Nothing we know is open right now matches. Many places don't publish hours, so try turning off the filter.":"Nothing matches. Try another search."}</li>`);
+ $("list").innerHTML=items.map((s,i)=>`<li><button data-id="${esc(s.id)}" class="${sel===s.id?"sel":""}"><span class="i">${i+1}</span><span class="n">${esc(s.name)}${s.kind==="com"?' <span class="tag fill">'+esc(s.sub||"community")+'</span>':""}</span>${priceTag(s)?`<span class="p">${esc(priceTag(s))}</span>`:""}<span class="a">${esc(s.addr)}</span><span class="m">${walkTag(s)&&near?`<span class="walk">${esc(walkTag(s))}</span>`:""}${(()=>{const L=latest(s.id);return L?`<span class="st ${L.s}">${esc(STATUS[L.s])} · ${ago(L.t)}</span>`:""})()}<span>${esc(s.kind==="com"?(s.price?"Saw "+s.price:"Community pin"):KIND[s.kind])}</span>${(()=>{const o=openState(s);return o?`<span class="${o.open?"on":"off"}">${esc(o.open?(o.h24?"Open 24h":"Open now"):o.label)}</span>`:(hoursTag(s)?`<b>${esc(hoursTag(s))}</b>`:"")})()}${s.precise?"":"<span>Area pin</span>"}</span></button></li>`).join("")||(tab==="com"&&!$("q").value?`<li class="sec note">No community pins in ${CITIES[city].n} yet. Know a bodega, corner shop or street stand selling trees? Tap <b>+ Pin your spot</b>.</li>`:`<li class="sec note">${fOpen||f24?"Nothing we know is open right now matches. Many places don't publish hours, so try turning off the filter.":"Nothing matches. Try another search."}</li>`);
 }
 function renderPrice(){}
 function renderChips(){filter="all"}
@@ -456,8 +539,8 @@ function closeDetail(){sel=null;$("detail").hidden=true;render();renderList()}
 function showDetail(id,keep){
  sel=id;const s=[...SEED,...community].find(x=>x.id===id);const d=$("detail");
  if(!s){closeDetail();return}
- const where=s.kind==="com"?(s.addr&&s.addr!=="Pinned on the map"?`${s.addr} ${city==="ldn"?"London":"New York"}`:`${s.lat},${s.lon}`):`${s.name.replace(" · "," ")} ${s.addr} ${city==="ldn"?"London":"New York"}`;
- const own=s.kind==="com"&&mine.some(m=>m.id===s.id),cur=s.city==="ldn"?"£":"$";
+ const where=s.kind==="com"?(s.addr&&s.addr!=="Pinned on the map"?`${s.addr} ${CITIES[city].n}`:`${s.lat},${s.lon}`):`${s.name.replace(" · "," ")} ${s.addr} ${CITIES[city].n}`;
+ const own=s.kind==="com"&&mine.some(m=>m.id===s.id),cur=CITIES[s.city].cur;
  d.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(s.name)}</h3><span class="tag ${s.kind==="com"?"fill":""}">${esc(s.kind==="com"?s.sub||KIND.com:KIND[s.kind])}</span> ${s.precise?"":'<span class="tag soft">area pin</span>'}${(()=>{const o=openState(s);return o?`<span class="open ${o.open?"on":"off"}">${esc(o.label)}</span>`:""})()}${walkTag(s)?`<span class="open">· ${esc(walkTag(s))}</span>`:""}
  <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}${(()=>{const L=latest(s.id);return L?`<dt>Latest</dt><dd><span class="st ${L.s}">${esc(STATUS[L.s])}</span> · ${ago(L.t)}${L.n>1?` · ${L.n} people`:""}</dd>`:""})()}${paidSummary(s.id,cur)?`<dt>People paid</dt><dd>${paidSummary(s.id,cur)}</dd>`:""}</dl>${storyFor(s)?`<p class="story">${esc(storyFor(s))}</p>`:""}
  <a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>${s.url&&/^https:\/\//.test(s.url)?`<a class="go ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Website</a>`:""}${own?'<button class="go ghost" id="rm">Remove my pin</button>':""}
@@ -465,19 +548,19 @@ function showDetail(id,keep){
  <div class="paid" id="paidform" hidden><select id="p-h" aria-label="Tree height">${HEIGHTS.map(h=>`<option${h==="6ft"?" selected":""}>${h}</option>`).join("")}</select><input id="p-v" type="number" inputmode="decimal" min="1" max="4999" placeholder="${cur}" aria-label="Price paid"><button id="p-save">Add</button></div><div class="thanks" id="fbmsg"></div></div>`;
  d.hidden=false;if(!keep){render();renderList()}
 }
-function focusOn(s){
+function focusOn(s,nozoom){
  const W=svg.clientWidth,H=svg.clientHeight,I=insets();
- if(T.s<T.min*4.5){const [x,y]=scr(s.lon,s.lat);zoomAt(T.min*4.5/T.s,x,y)}
+ if(!nozoom&&T.s<T.min*4.5){const [x,y]=scr(s.lon,s.lat);zoomAt(T.min*4.5/T.s,x,y)}
  const [x2,y2]=scr(s.lon,s.lat),tx=I.l+(W-I.l-I.r)/2,ty=wide()?H*0.45:Math.max(70,(H-I.b-240)*0.6+40);
  T.x+=tx-x2;T.y+=ty-y2;render();
 }
 function setCity(c){city=c;if(typeof countdown==="function")countdown();sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState());openFirst()}
-function openFirst(){if(!wide()||drop)return;const s=visible().sort((a,b)=>a.name.localeCompare(b.name))[0];if(s){showDetail(s.id);focusOn(s)}}
+function openFirst(){if(!wide()||drop)return;const s=visible().sort((a,b)=>a.name.localeCompare(b.name))[0];if(s){showDetail(s.id);focusOn(s,SEED.filter(x=>x.city===city).length<40)}}
 function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
 // ---- time, hours and open-now
-const TZ={ldn:"Europe/London",nyc:"America/New_York"};
+
 const DAYS=["mon","tue","wed","thu","fri","sat","sun"],MON={nov:11,dec:12,jan:1};
-function nowIn(c){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ[c],weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",day:"numeric",month:"numeric"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+function nowIn(c){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:CITIES[c].tz,weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",day:"numeric",month:"numeric"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
  return{dow:DAYS.indexOf(p.weekday.toLowerCase().slice(0,3)),mins:+p.hour*60+ +p.minute,md:+p.month*100+ +p.day,month:+p.month,day:+p.day}}
 function toMin(h,m,ap){h=+h;m=+(m||0);if(ap){ap=ap.toLowerCase();if(h===12)h=0;if(ap==="pm")h+=12}return h*60+m}
 const HCACHE=new Map();
@@ -519,7 +602,7 @@ function openState(s){
 function countdown(){const n=nowIn(city),left=n.month===12?25-n.day:n.month===11?30-n.day+25:-1;
  $("cd").innerHTML=n.month===12&&n.day===25?"<b>Happy Christmas.</b> See you next year.":n.month===12&&n.day>25||n.month===1?"Lots are closed for the year. See you in November.":left===1?"<b>Christmas Eve tomorrow.</b> Most lots close on the 23rd or 24th.":left===0?"<b>It's Christmas Eve.</b> Last chance, most lots close today.":left>0?`<b>${left} days to Christmas</b> · most lots close 23–24 Dec`:"";}
 // ---- near me
-const BOUNDS={ldn:[51.25,51.72,-0.56,0.36],nyc:[40.45,40.95,-74.3,-73.65]};
+
 let me=null,near=false,fOpen=false,f24=false,toastT=0;
 function toast(msg,ms=3200){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>t.hidden=true,ms)}
 function distM(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
@@ -530,8 +613,8 @@ function locate(){
  if(!navigator.geolocation){toast("Your browser can't share location here.");return}
  toast("Finding you…",0);
  navigator.geolocation.getCurrentPosition(p=>{
-  const pt={lat:p.coords.latitude,lon:p.coords.longitude},c=Object.keys(BOUNDS).find(k=>{const b=BOUNDS[k];return pt.lat>b[0]&&pt.lat<b[1]&&pt.lon>b[2]&&pt.lon<b[3]});
-  if(!c){$("toast").hidden=true;toast("You don't seem to be in London or New York right now, so there's nothing near you on this map yet.",5000);return}
+  const pt={lat:p.coords.latitude,lon:p.coords.longitude},c=Object.keys(CITIES).find(k=>{const b=CITIES[k].b;return pt.lat>b[0]&&pt.lat<b[1]&&pt.lon>b[2]&&pt.lon<b[3]});
+  if(!c){$("toast").hidden=true;toast("You don't seem to be near any of the cities on this map yet. Pick a city from the menu, or pin a spot near you.",5000);return}
   me={...pt,city:c};near=true;$("toast").hidden=true;if(c!==city)setCity(c);setChips();closeDetail();
   const [x,y]=scr(me.lon,me.lat),I=insets(),W=svg.clientWidth,H=svg.clientHeight;if(T.s<T.min*5)zoomAt(T.min*5/T.s,x,y);const [x2,y2]=scr(me.lon,me.lat);T.x+=I.l+(W-I.l-I.r)/2-x2;T.y+=(wide()?H/2:(H-I.b)/2)-y2;
   renderList();render();setSheet(wide()?"full":"peek");
@@ -568,11 +651,16 @@ const STORIES=[
  ["Belham Primary","A school fundraiser. The firs come from sustainable plantations in Denmark and Scotland."],
  ["Shoots and Leaves","Hammersmith & Fulham council says local schools benefit when you buy a tree at its park pitches."],
  ["Paradise Florist","Cash only, and usually one of the cheaper options in North Brooklyn."],
- ["Tree Riders","They deliver by bike."]
+ ["Tree Riders","They deliver by bike."],
+ ["Caring Christmas Trees","Run by Bethany Christian Trust. Every penny of profit goes to its work ending homelessness in Scotland, and volunteers help you pick a tree and carry it to the car."],
+ ["Wilshire Rotary","Started in 2007 by the Clifford family. Volunteers sell a couple of thousand trees a year and the money goes to Rotary charities."],
+ ["Mr. Greentrees","Family-owned and selling trees to LA and Beverly Hills since 1986."],
+ ["CrimboTrees","Grown on a farm in Dumfries and Galloway. £5 from every tree has gone to Maggie's."],
+ ["Hulme Community Garden Centre","A community garden centre. Its firs are grown in Scotland."]
 ];
 const storyFor=s=>(STORIES.find(([k])=>s.name.startsWith(k))||[])[1]||"";
 // ---- tree guide
-const SPECIES=[["Nordmann fir","London's favourite","Glossy dark needles that stay on the longest and are soft to touch. Not much scent. The safe choice if it's going up early."],["Fraser fir","New York's favourite","Strong pine smell, firm branches for ornaments and good needle hold. Slim shape suits a small flat."],["Balsam fir","Most fragrant","The classic Christmas smell and usually the cheapest on a New York corner. Drops needles sooner, so buy it in December."],["Noble fir","Heavy ornaments","Silvery blue needles and stiff, layered branches that hold weight. Lasts well, costs more."],["Norway spruce","Old-school British","That traditional pine-forest smell and the lowest price in London. Sheds fast in a warm room, so buy close to Christmas."],["Douglas fir","Soft and sweet","Soft needles and a sweet, citrusy smell. A good middle ground on price."]];
+const SPECIES=[["Nordmann fir","The UK favourite","Glossy dark needles that stay on the longest and are soft to touch. Not much scent. The safe choice if it's going up early."],["Fraser fir","The US favourite","Strong pine smell, firm branches for ornaments and good needle hold. Slim shape suits a small flat."],["Balsam fir","Most fragrant","The classic Christmas smell and usually the cheapest on a New York corner. Drops needles sooner, so buy it in December."],["Noble fir","Heavy ornaments","Silvery blue needles and stiff, layered branches that hold weight. Lasts well, costs more."],["Norway spruce","Old-school British","That traditional pine-forest smell and the lowest price in London. Sheds fast in a warm room, so buy close to Christmas."],["Douglas fir","Soft and sweet","Soft needles and a sweet, citrusy smell. A good middle ground on price."]];
 $("species").innerHTML=SPECIES.map(([n,t,d])=>`<dt>${n}<span>${t}</span></dt><dd>${d}</dd>`).join("");
 function setGuide(on){$("guide").hidden=!on;if(on)setAbout(false)}
 // pan / zoom
@@ -635,7 +723,7 @@ $("f-save").onclick=async()=>{
  await saveMine();setDrop(false);showDetail(p.id);
 };
 // community data
-function norm(p,owner){if(!p||typeof p!=="object")return null;const lat=+p.lat,lon=+p.lon;if(!isFinite(lat)||!isFinite(lon)||(p.city!=="ldn"&&p.city!=="nyc"))return null;
+function norm(p,owner){if(!p||typeof p!=="object")return null;const lat=+p.lat,lon=+p.lon;if(!isFinite(lat)||!isFinite(lon)||!CITIES[p.city])return null;
  return{id:String(p.id).slice(0,40),city:p.city,name:String(p.name||"Unnamed spot").slice(0,50),kind:"com",sub:String(p.sub||"").slice(0,30),addr:String(p.addr||"").slice(0,80)||"Pinned on the map",by:owner?"you":"someone",hours:"",price:String(p.price||"").slice(0,30),note:String(p.note||"").slice(0,90),lat,lon,precise:true,url:""}}
 function merge(){const ids=new Set(mine.map(m=>m.id));community=[...mine.map(m=>norm(m,1)),...shared.filter(s=>!ids.has(s.id))].filter(Boolean);renderList();render();if(sheetState()==="peek")setSheet("peek")}
 // ---- snow: falls over the whole page and drifts up along the bottom

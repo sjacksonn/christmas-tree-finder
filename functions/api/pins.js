@@ -1,6 +1,10 @@
 // Community pins for Christmas Tree Finder.
 // Needs a KV namespace bound as PINS (Pages > Settings > Bindings).
-const CITIES = { ldn: [51.25, 51.72, -0.56, 0.36], nyc: [40.45, 40.95, -74.3, -73.65] };
+const CITIES = {
+  ldn: [51.25, 51.72, -0.56, 0.36], man: [53.30, 53.70, -2.75, -1.90], liv: [53.25, 53.62, -3.20, -2.65],
+  edi: [55.82, 56.00, -3.50, -3.00], bri: [50.78, 50.98, -0.30, 0.08],
+  nyc: [40.45, 40.95, -74.3, -73.65], la: [33.70, 34.35, -118.80, -117.95], chi: [41.64, 42.10, -87.95, -87.52]
+};
 const KINDS = ["Bodega / deli", "Street stand", "Shop / supermarket", "Other"];
 const MAX_TOTAL = 3000, MAX_PER_IP_DAY = 15, MAX_PER_KEY = 12;
 
