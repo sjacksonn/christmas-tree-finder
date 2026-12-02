@@ -392,7 +392,7 @@ function visible(){
 }
 
 // ---- street tiles (public site only; the artifact sandbox blocks outside images)
-const TILES=true,tilesG=document.getElementById("tiles"),tileEls=new Map();
+const TILES=false,tilesG=document.getElementById("tiles"),tileEls=new Map();
 function drawTiles(){
  if(!TILES||!proj)return 0;
  const W=svg.clientWidth,H=svg.clientHeight,ppd=T.s*proj.k*1000; // screen px per degree of longitude
