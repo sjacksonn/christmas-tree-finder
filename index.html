@@ -128,6 +128,16 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
 .paid button{min-height:38px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:700;padding:6px 14px;cursor:pointer}
 .thanks{font-size:13px;color:var(--green);font-weight:600;margin-top:6px;min-height:1em}
 .species{margin:10px 0 0}.species dt{font-weight:800;font-size:15px;margin-top:10px}.species dt span{font-weight:600;font-size:12px;color:var(--green);margin-left:6px}.species dd{margin:2px 0 0;color:#33322e}
+.bauble{flex:none;position:relative;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;padding:0;margin-top:6px;
+ background:radial-gradient(circle at 34% 30%,#fff 0 6%,#ffb1a8 9%,#e0453b 30%,#b3261e 62%,#6e1410 100%);box-shadow:inset -4px -6px 10px #0003,0 3px 8px #b3261e33;transform-origin:50% -8px;transition:transform .2s}
+.bauble::before{content:"";position:absolute;left:50%;top:-7px;width:13px;height:8px;margin-left:-6.5px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#9c7a2b,#f2d27a 45%,#b58b2e);box-shadow:inset 0 -1px 0 #0002}
+.bauble::after{content:"";position:absolute;left:50%;top:-13px;width:7px;height:7px;margin-left:-3.5px;border:1.5px solid #9c7a2b;border-radius:50%;border-bottom-color:transparent}
+.bauble span{position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(115deg,transparent 0 9px,#ffffff14 9px 11px)}
+.bauble:hover{transform:rotate(-6deg)}
+.bauble[aria-pressed=true]{box-shadow:inset -4px -6px 10px #0003,0 0 0 3px #fff,0 0 0 4px #b3261e,0 0 18px #ffd36b88}
+@media(prefers-reduced-motion:no-preference){.bauble[aria-pressed=true]{animation:swing 2.4s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}
+.snow{position:fixed;inset:0;z-index:50;pointer-events:none}
+@media(max-width:430px){.ctrls{gap:7px}.city select{padding-right:30px;padding-left:12px;font-size:15px}.city::after{right:12px}.pinbtn{padding:8px 12px;font-size:15px}.info,.bauble{width:38px;height:38px}}
 /* info panel */
 .about{position:absolute;right:10px;top:10px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 40px #0003;z-index:7;font-size:14px}
 .about h2{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
@@ -160,6 +170,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
    <label class="city"><span hidden>City</span><select id="city" aria-label="City"><option value="ldn">London</option><option value="nyc">New York</option></select></label>
    <button class="pinbtn" id="pinbtn" aria-pressed="false">+ Pin your spot</button>
    <button class="info" id="infobtn" aria-label="About and sources" aria-expanded="false">i</button>
+   <button class="bauble" id="snowbtn" aria-pressed="false" aria-label="Make it snow" title="Let it snow"><span></span></button>
   </div>
  </header>
  <div class="mapwrap" id="mapwrap">
@@ -208,6 +219,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
   </div>
  </div>
 </div>
+<canvas id="snow" class="snow" hidden aria-hidden="true"></canvas>
 <script>
 {
 const KIND={lot:"Pop-up lot",gc:"Garden centre",mkt:"Market",store:"Big store",farm:"Farm",com:"Community pin"};
@@ -629,6 +641,65 @@ $("f-save").onclick=async()=>{
 function norm(p,owner){if(!p||typeof p!=="object")return null;const lat=+p.lat,lon=+p.lon;if(!isFinite(lat)||!isFinite(lon)||(p.city!=="ldn"&&p.city!=="nyc"))return null;
  return{id:String(p.id).slice(0,40),city:p.city,name:String(p.name||"Unnamed spot").slice(0,50),kind:"com",sub:String(p.sub||"").slice(0,30),addr:String(p.addr||"").slice(0,80)||"Pinned on the map",by:owner?"you":"someone",hours:"",price:String(p.price||"").slice(0,30),note:String(p.note||"").slice(0,90),lat,lon,precise:true,url:""}}
 function merge(){const ids=new Set(mine.map(m=>m.id));community=[...mine.map(m=>norm(m,1)),...shared.filter(s=>!ids.has(s.id))].filter(Boolean);renderList();render();if(sheetState()==="peek")setSheet("peek")}
+// ---- snow: falls over the whole page and drifts up along the bottom
+const Snow=(()=>{
+ const cv=document.getElementById("snow"),ctx=cv.getContext("2d"),pc=document.createElement("canvas"),px=pc.getContext("2d");
+ let W=0,H=0,DPR=1,on=false,raf=0,flakes=[],pile=[],COL=4,maxPile=60,t0=0,wind=0,dirty=true,glints=[];
+ const sprite=(soft)=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");
+  const sh=g.createRadialGradient(33,35,0,33,35,32);sh.addColorStop(0,"rgba(70,85,110,"+(soft?.22:.5)+")");sh.addColorStop(soft?.5:.55,"rgba(70,85,110,"+(soft?.1:.18)+")");sh.addColorStop(1,"rgba(70,85,110,0)");g.fillStyle=sh;g.fillRect(0,0,64,64);
+  const r=g.createRadialGradient(32,32,0,32,32,soft?30:22);
+  r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(soft?.15:.42,"rgba(255,255,255,"+(soft?.75:.95)+")");r.addColorStop(soft?.55:.7,"rgba(255,255,255,"+(soft?.22:.35)+")");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return c};
+ const SHARP=sprite(false),SOFT=sprite(true);
+ function size(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;for(const c of [cv,pc]){c.width=W*DPR;c.height=H*DPR}cv.style.width=W+"px";cv.style.height=H+"px";
+  ctx.setTransform(DPR,0,0,DPR,0,0);px.setTransform(DPR,0,0,DPR,0,0);const n=Math.ceil(W/COL)+2,old=pile;pile=new Float32Array(n);for(let i=0;i<n;i++)pile[i]=old[Math.min(old.length-1,Math.round(i*old.length/n))]||0;
+  maxPile=Math.min(70,H*.085);dirty=true}
+ function make(top){const z=Math.random()**1.4,big=Math.random()<.035;
+  return{x:Math.random()*W,y:top?-20-Math.random()*H*.2:Math.random()*H,z,big,r:big?6+Math.random()*7:.7+z*2.9+Math.random()*.6,vy:big?1.9+Math.random():.35+z*1.25+Math.random()*.25,
+   amp:.3+Math.random()*1.1,ph:Math.random()*6.3,fr:.008+Math.random()*.014,a:big?.28:.45+z*.5}}
+ function count(){return Math.min(420,Math.round(W*H/5200))}
+ function deposit(x,amt){const c=x/COL|0,s=3;for(let i=-s;i<=s;i++){const k=c+i;if(k<0||k>=pile.length)continue;pile[k]=Math.min(maxPile*(.82+.18*Math.sin(k*.21)),pile[k]+amt*Math.exp(-(i*i)/4))}dirty=true}
+ function settle(){for(let k=1;k<pile.length-1;k++)pile[k]=pile[k]*.8+(pile[k-1]+pile[k+1])*.1;for(let k=1;k<pile.length;k++){const d=pile[k]-pile[k-1];if(Math.abs(d)>1.6){const m=(Math.abs(d)-1.6)*.25*Math.sign(d);pile[k]-=m;pile[k-1]+=m;dirty=true}}}
+ function drawPile(t){
+  if(!dirty&&!glints.length)return;dirty=false;px.clearRect(0,0,W,H);
+  let top=0;for(const v of pile)top=Math.max(top,v);if(top<.3)return;
+  px.beginPath();px.moveTo(0,H+2);px.lineTo(0,H-pile[0]);
+  for(let k=1;k<pile.length;k++){const x0=(k-1)*COL,x1=k*COL;px.quadraticCurveTo(x0,H-pile[k-1],(x0+x1)/2,H-(pile[k-1]+pile[k])/2)}
+  px.lineTo(W,H-pile[pile.length-1]);px.lineTo(W,H+2);px.closePath();
+  const g=px.createLinearGradient(0,H-top,0,H);g.addColorStop(0,"#ffffff");g.addColorStop(.35,"#f6f9fc");g.addColorStop(1,"#d9e2ee");
+  px.save();px.shadowColor="rgba(50,70,100,.38)";px.shadowBlur=10;px.shadowOffsetY=-2;px.fillStyle=g;px.fill();px.restore();
+  px.save();px.clip();const s=px.createLinearGradient(0,H-top,0,H-top+10);s.addColorStop(0,"rgba(190,205,225,.0)");s.addColorStop(1,"rgba(190,205,225,.0)");
+  px.lineWidth=5;px.strokeStyle="rgba(165,182,205,.35)";px.stroke();px.lineWidth=1.6;px.strokeStyle="#fff";px.stroke();px.restore();
+  // a few glints on the surface
+  for(const gl of glints){const k=Math.min(pile.length-1,gl.x/COL|0),h=pile[k];if(h<4)continue;const a=Math.max(0,Math.sin(t*.003*gl.sp+gl.ph))**6;if(a<.02)continue;
+   px.fillStyle=`rgba(255,255,255,${a})`;px.beginPath();px.arc(gl.x,H-h+2+gl.d*(h-4),.9+a*.9,0,6.3);px.fill();px.fillStyle=`rgba(255,255,255,${a*.35})`;px.fillRect(gl.x-3*a,H-h+2+gl.d*(h-4)-.4,6*a,.8)}
+ }
+ function frame(t){
+  raf=requestAnimationFrame(frame);const dt=Math.min(3,(t-(t0||t))/16.7)||1;t0=t;
+  wind=Math.sin(t*.00017)*.55+Math.sin(t*.0011)*.18;
+  ctx.clearRect(0,0,W,H);
+  const want=on?count():0;
+  for(let i=flakes.length-1;i>=0;i--){const f=flakes[i];
+   f.ph+=f.fr*dt;f.y+=f.vy*dt;f.x+=(wind*(.4+f.z)+Math.sin(f.ph)*f.amp*.6)*dt;
+   if(f.x<-20)f.x=W+20;else if(f.x>W+20)f.x=-20;
+   if(!on){f.a*=Math.pow(.975,dt);if(f.a<.03){flakes.splice(i,1);continue}}
+   const k=Math.max(0,Math.min(pile.length-1,f.x/COL|0)),floor=H-pile[k];
+   if(!f.big&&f.z>.35&&f.y>=floor-f.r*.4){if(on)deposit(f.x,f.r*f.r*.55);if(flakes.length>want)flakes.splice(i,1);else flakes[i]=make(true);continue}
+   if(f.y>H+30){if(flakes.length>want)flakes.splice(i,1);else flakes[i]=make(true);continue}
+   const d=f.r*2*(f.big?3:2.2);ctx.globalAlpha=f.a;ctx.drawImage(f.big||f.z<.25?SOFT:SHARP,f.x-d/2,f.y-d/2,d,d)}
+  ctx.globalAlpha=1;
+  while(on&&flakes.length<want)flakes.push(make(flakes.length>want*.5));
+  settle();
+  if(!on){let any=false;for(let k=0;k<pile.length;k++){if(pile[k]>0){pile[k]=Math.max(0,pile[k]-.35*dt-pile[k]*.006*dt);any=true}}dirty=dirty||any;
+   if(!any&&!flakes.length){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H);px.clearRect(0,0,W,H);cv.hidden=true;return}}
+  drawPile(t);ctx.drawImage(pc,0,0,W,H);
+ }
+ function toggle(v){on=v;if(on){cv.hidden=false;if(!W)size();glints=Array.from({length:Math.round(W/90)},()=>({x:Math.random()*W,d:Math.random()*.5,ph:Math.random()*6.3,sp:.5+Math.random()}));
+   if(!flakes.length)for(let i=0;i<count()*.35;i++)flakes.push(make(true));if(!raf){t0=0;raf=requestAnimationFrame(frame)}}}
+ addEventListener("resize",()=>{if(!cv.hidden)size()});
+ size();
+ return{toggle,get on(){return on}};
+})();
+$("snowbtn").onclick=()=>{const v=!Snow.on;Snow.toggle(v);$("snowbtn").setAttribute("aria-pressed",v);$("snowbtn").setAttribute("aria-label",v?"Stop the snow":"Make it snow");try{localStorage.setItem("ctf-snow",v?"1":"")}catch(e){}};
 // shared pins via /api/pins (Cloudflare Pages Function + KV)
 let KEY="",serverOwn=new Set();
 try{KEY=localStorage.getItem("ctf-key")||"";if(!KEY){KEY=crypto.getRandomValues(new Uint32Array(4)).join("-");localStorage.setItem("ctf-key",KEY)}}catch(e){KEY="k"+Math.random().toString(36).slice(2)}
