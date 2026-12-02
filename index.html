@@ -128,16 +128,13 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
 .paid button{min-height:38px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:700;padding:6px 14px;cursor:pointer}
 .thanks{font-size:13px;color:var(--green);font-weight:600;margin-top:6px;min-height:1em}
 .species{margin:10px 0 0}.species dt{font-weight:800;font-size:15px;margin-top:10px}.species dt span{font-weight:600;font-size:12px;color:var(--green);margin-left:6px}.species dd{margin:2px 0 0;color:#33322e}
-.bauble{flex:none;position:relative;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;padding:0;margin-top:6px;
- background:radial-gradient(circle at 34% 30%,#fff 0 6%,#ffb1a8 9%,#e0453b 30%,#b3261e 62%,#6e1410 100%);box-shadow:inset -4px -6px 10px #0003,0 3px 8px #b3261e33;transform-origin:50% -8px;transition:transform .2s}
-.bauble::before{content:"";position:absolute;left:50%;top:-7px;width:13px;height:8px;margin-left:-6.5px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#9c7a2b,#f2d27a 45%,#b58b2e);box-shadow:inset 0 -1px 0 #0002}
-.bauble::after{content:"";position:absolute;left:50%;top:-13px;width:7px;height:7px;margin-left:-3.5px;border:1.5px solid #9c7a2b;border-radius:50%;border-bottom-color:transparent}
-.bauble span{position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(115deg,transparent 0 9px,#ffffff14 9px 11px)}
-.bauble:hover{transform:rotate(-6deg)}
-.bauble[aria-pressed=true]{box-shadow:inset -4px -6px 10px #0003,0 0 0 3px #fff,0 0 0 4px #b3261e,0 0 18px #ffd36b88}
-@media(prefers-reduced-motion:no-preference){.bauble[aria-pressed=true]{animation:swing 2.4s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}}
+.flake{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:var(--card);cursor:pointer;padding:0;display:grid;place-items:center;color:#4a7fb5;transition:background .2s,color .2s}
+.flake svg{display:block}
+.flake:hover svg{transform:rotate(30deg);transition:transform .4s}
+.flake[aria-pressed=true]{background:#4a7fb5;border-color:#4a7fb5;color:#fff;box-shadow:0 0 0 3px #4a7fb533}
+@media(prefers-reduced-motion:no-preference){.flake[aria-pressed=true] svg{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
 .snow{position:fixed;inset:0;z-index:50;pointer-events:none}
-@media(max-width:430px){.ctrls{gap:7px}.city select{padding-right:30px;padding-left:12px;font-size:15px}.city::after{right:12px}.pinbtn{padding:8px 12px;font-size:15px}.info,.bauble{width:38px;height:38px}}
+@media(max-width:430px){.ctrls{gap:7px}.city select{padding-right:30px;padding-left:12px;font-size:15px}.city::after{right:12px}.pinbtn{padding:8px 12px;font-size:15px}.info,.flake{width:38px;height:38px}}
 /* info panel */
 .about{position:absolute;right:10px;top:10px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 40px #0003;z-index:7;font-size:14px}
 .about h2{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
@@ -170,7 +167,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
    <label class="city"><span hidden>City</span><select id="city" aria-label="City"><option value="ldn">London</option><option value="nyc">New York</option></select></label>
    <button class="pinbtn" id="pinbtn" aria-pressed="false">+ Pin your spot</button>
    <button class="info" id="infobtn" aria-label="About and sources" aria-expanded="false">i</button>
-   <button class="bauble" id="snowbtn" aria-pressed="false" aria-label="Make it snow" title="Let it snow"><span></span></button>
+   <button class="flake" id="snowbtn" aria-pressed="false" aria-label="Make it snow" title="Let it snow"><svg viewBox="-12 -12 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g id="arm"><path d="M0-10V10M0-7l-2.6-2.6M0-7l2.6-2.6M0-3.6l-1.8-1.8M0-3.6l1.8-1.8M0 7l-2.6 2.6M0 7l2.6 2.6M0 3.6l-1.8 1.8M0 3.6l1.8 1.8"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/></g></svg></button>
   </div>
  </header>
  <div class="mapwrap" id="mapwrap">
@@ -656,7 +653,7 @@ const Snow=(()=>{
  function make(top){const z=Math.random()**1.4,big=Math.random()<.035;
   return{x:Math.random()*W,y:top?-20-Math.random()*H*.2:Math.random()*H,z,big,r:big?6+Math.random()*7:.7+z*2.9+Math.random()*.6,vy:big?1.9+Math.random():.35+z*1.25+Math.random()*.25,
    amp:.3+Math.random()*1.1,ph:Math.random()*6.3,fr:.008+Math.random()*.014,a:big?.28:.45+z*.5}}
- function count(){return Math.min(420,Math.round(W*H/5200))}
+ function count(){return Math.min(950,Math.round(W*H/2100))}
  function deposit(x,amt){const c=x/COL|0,s=3;for(let i=-s;i<=s;i++){const k=c+i;if(k<0||k>=pile.length)continue;pile[k]=Math.min(maxPile*(.82+.18*Math.sin(k*.21)),pile[k]+amt*Math.exp(-(i*i)/4))}dirty=true}
  function settle(){for(let k=1;k<pile.length-1;k++)pile[k]=pile[k]*.8+(pile[k-1]+pile[k+1])*.1;for(let k=1;k<pile.length;k++){const d=pile[k]-pile[k-1];if(Math.abs(d)>1.6){const m=(Math.abs(d)-1.6)*.25*Math.sign(d);pile[k]-=m;pile[k-1]+=m;dirty=true}}}
  function drawPile(t){
