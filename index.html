@@ -462,7 +462,8 @@ function focusOn(s){
  const [x2,y2]=scr(s.lon,s.lat),tx=I.l+(W-I.l-I.r)/2,ty=wide()?H*0.45:Math.max(70,(H-I.b-240)*0.6+40);
  T.x+=tx-x2;T.y+=ty-y2;render();
 }
-function setCity(c){city=c;if(typeof countdown==="function")countdown();sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState())}
+function setCity(c){city=c;if(typeof countdown==="function")countdown();sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState());openFirst()}
+function openFirst(){if(!wide()||drop)return;const s=visible().sort((a,b)=>a.name.localeCompare(b.name))[0];if(s){showDetail(s.id);focusOn(s)}}
 function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
 // ---- time, hours and open-now
 const TZ={ldn:"Europe/London",nyc:"America/New_York"};
