@@ -26,7 +26,9 @@ button,input,select{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative}
 header{position:relative;z-index:5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "c";gap:18px;align-items:center;padding:20px 18px 18px;border-bottom:1px solid var(--ink);background:var(--bg)}
-h1{grid-area:t;font:800 clamp(27px,7.6vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;display:flex;align-items:flex-end;gap:7px;white-space:nowrap}
+.brand{grid-area:t;display:grid;gap:8px}
+.cd{margin:0;font-size:13px;font-weight:600;color:var(--dim)}.cd b{color:var(--green)}
+h1{font:800 clamp(27px,7.6vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0;display:flex;align-items:flex-end;gap:7px;white-space:nowrap}
 h1 svg{width:30px;height:46px;flex:none;overflow:visible;margin-bottom:-3px}
 .tw{animation:none}
 .ctrls{grid-area:c;display:flex;gap:10px;align-items:center}
@@ -39,8 +41,6 @@ h1 svg{width:30px;height:46px;flex:none;overflow:visible;margin-bottom:-3px}
 .mapwrap{position:relative;overflow:hidden;background:var(--map);touch-action:none}
 #map{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
 #map.drop{cursor:crosshair}
-.attr{position:absolute;right:8px;bottom:6px;z-index:3;font:500 10px/1.2 Inter,sans-serif;color:#6b6b66;background:rgba(250,249,245,.85);padding:2px 6px;border-radius:4px}.attr a{color:inherit}
-#tiles image{transition:opacity .25s;filter:grayscale(1) sepia(.12) brightness(1.06) contrast(.88)}
 .boro{fill:var(--land);stroke:var(--edge);stroke-width:1;vector-effect:non-scaling-stroke}
 .blabel{fill:#8d8a80;font:600 10px "Inter Tight",sans-serif;text-anchor:middle;pointer-events:none;letter-spacing:.05em;text-transform:uppercase}
 .pin{cursor:pointer}
@@ -107,6 +107,27 @@ ul.list .a{color:var(--dim);font-size:13px}
 .form .save{background:var(--green);color:#fff}.form .save:disabled{opacity:.4;cursor:not-allowed}
 .form .cancel{background:none;border:1px solid var(--ink)}
 .note{font-size:13px;color:var(--dim)}
+.zoom button svg{display:block;margin:auto}
+.zoom #zme{color:var(--ink)}.zoom #zme.on{background:var(--green);color:#fff;border-color:var(--green)}
+.toast{top:auto;bottom:calc(var(--peek) + 14px);z-index:6;white-space:normal;max-width:calc(100% - 40px);text-align:center}
+.chips .guide{margin-left:auto;border-color:var(--green);color:var(--green);font-weight:600}
+.me .halo{fill:#2a6fdb;opacity:.18}.me .dot{fill:#2a6fdb;stroke:#fff;stroke-width:2.5}
+ul.list .m .on{color:var(--green);font-weight:700}ul.list .m .off{color:#9a958a}
+ul.list .m .walk{color:var(--ink);font-weight:700}
+.st{font-weight:700}.st.sold{color:#b3261e}.st.low{color:#9a5b00}.st.still{color:var(--green)}.st.up{color:#9a5b00}
+.detail{max-height:calc(100% - var(--peek) - 24px);overflow-y:auto}
+.open{font-size:13px;font-weight:700;margin-left:4px}.open.on{color:var(--green)}.open.off{color:#9a958a}
+.story{font-size:14px;line-height:1.45;margin:0 0 10px;padding-left:10px;border-left:3px solid #e7f0e9;color:#33322e}
+.fb{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.fb h5{margin:0 0 6px;font-size:13px;color:var(--dim);font-weight:600}
+.fb .chips{margin-top:0}
+.fb .chips button{min-height:34px;padding:5px 11px}
+.paid{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.paid select,.paid input{font-size:16px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);min-height:38px}
+.paid input{width:6.5em}
+.paid button{min-height:38px;border-radius:999px;border:0;background:var(--green);color:#fff;font-weight:700;padding:6px 14px;cursor:pointer}
+.thanks{font-size:13px;color:var(--green);font-weight:600;margin-top:6px;min-height:1em}
+.species{margin:10px 0 0}.species dt{font-weight:800;font-size:15px;margin-top:10px}.species dt span{font-weight:600;font-size:12px;color:var(--green);margin-left:6px}.species dd{margin:2px 0 0;color:#33322e}
 /* info panel */
 .about{position:absolute;right:10px;top:10px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--card);border:1px solid var(--ink);border-radius:6px;padding:18px 18px 16px;box-shadow:0 12px 40px #0003;z-index:7;font-size:14px}
 .about h2{font:800 20px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 40px 8px 0}
@@ -134,7 +155,7 @@ ul.list .a{color:var(--dim);font-size:13px}
 <body>
 <div class="app">
  <header>
-  <h1><svg viewBox="-10 -33 20 34" aria-hidden="true"><defs><radialGradient id="bulb"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs><path id="logoTree" fill="#1d6b3a"/><g><circle class="tw" cx="0" cy="-30.5" r="3.2" fill="url(#bulb)"/><circle class="tw" cx="2.4" cy="-20.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-3.4" cy="-13.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="3.6" cy="-8" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-5.6" cy="-4" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="1" cy="-15.5" r="1.4" fill="#e0453b"/></g></svg><div class="attr" id="attr" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>Christmas Tree Finder</h1>
+  <div class="brand"><h1><svg viewBox="-10 -33 20 34" aria-hidden="true"><defs><radialGradient id="bulb"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffd36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient></defs><path id="logoTree" fill="#1d6b3a"/><g><circle class="tw" cx="0" cy="-30.5" r="3.2" fill="url(#bulb)"/><circle class="tw" cx="2.4" cy="-20.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-3.4" cy="-13.5" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="3.6" cy="-8" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="-5.6" cy="-4" r="2.4" fill="url(#bulb)"/><circle class="tw" cx="1" cy="-15.5" r="1.4" fill="#e0453b"/></g></svg>Christmas Tree Finder</h1><p class="cd" id="cd"></p></div>
   <div class="ctrls">
    <label class="city"><span hidden>City</span><select id="city" aria-label="City"><option value="ldn">London</option><option value="nyc">New York</option></select></label>
    <button class="pinbtn" id="pinbtn" aria-pressed="false">+ Pin your spot</button>
@@ -142,15 +163,15 @@ ul.list .a{color:var(--dim);font-size:13px}
   </div>
  </header>
  <div class="mapwrap" id="mapwrap">
-  <svg id="map" role="img" aria-label="Map of Christmas tree sellers"><g id="world"></g><g id="tiles"></g><g id="labels"></g><g id="pins"></g></svg>
-  <div class="hint" id="hint" hidden>Tap the map where you saw trees</div>
-  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit city" style="font-size:14px">⤢</button></div>
+  <svg id="map" role="img" aria-label="Map of Christmas tree sellers"><g id="world"></g><g id="labels"></g><g id="pins"></g></svg>
+  <div class="hint" id="hint" hidden>Tap the map where you saw trees</div><div class="hint toast" id="toast" hidden></div>
+  <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit city" style="font-size:14px">⤢</button><button id="zme" aria-label="Find trees near me" title="Near me"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
   <div class="detail" id="detail" aria-live="polite" hidden></div>
   <section class="sheet" id="sheet">
    <button class="handle" id="handle" aria-expanded="false" aria-controls="sbody"><i></i><span id="hlabel">Show list</span></button>
    <div class="tabs" role="tablist" id="tabs"><button role="tab" id="t-off" aria-selected="true">Official <span id="n-off"></span></button><button role="tab" id="t-com" aria-selected="false">Community <span id="n-com"></span></button></div>
    <div class="body" id="sbody">
-    <div class="sec"><input type="search" id="q" placeholder="Search name, street or area" aria-label="Search"></div>
+    <div class="sec"><input type="search" id="q" placeholder="Search name, street or area" aria-label="Search"><div class="chips" id="fchips"><button id="c-near" aria-pressed="false">Near me</button><button id="c-open" aria-pressed="false">Open now</button><button id="c-24" aria-pressed="false">Open 24h</button><button id="c-guide" class="guide">Which tree?</button></div></div>
     <ul class="list" id="list"></ul>
    </div>
    <div class="form" id="form" hidden>
@@ -164,6 +185,14 @@ ul.list .a{color:var(--dim);font-size:13px}
     <div class="note" id="f-status"></div>
    </div>
   </section>
+  <div class="about" id="guide" hidden role="region" aria-label="Which tree to buy">
+   <button class="x" id="guidex" aria-label="Close">×</button>
+   <h2>Which tree?</h2>
+   <p style="margin:0">The main kinds you'll find at a London pitch or a New York corner, and what each is good for.</p>
+   <dl class="species" id="species"></dl>
+   <h4>Before you buy</h4>
+   <ul><li>Measure your ceiling and take off about 30cm (1ft) for the stand and the star.</li><li>Run a branch through your hand. A fresh tree keeps its needles. If they rain down, walk on.</li><li>Ask for a fresh cut off the base, then get it into water within a few hours.</li><li>Water daily, often a litre or more at first, and keep it away from radiators.</li><li>Ask the seller if they'll net it. It makes the walk home far easier.</li></ul>
+  </div>
   <div class="about" id="about" hidden role="region" aria-label="About">
    <button class="x" id="aboutx" aria-label="Close">×</button>
    <h2>About this map</h2>
@@ -291,7 +320,7 @@ const RAW=[
 ["nyc","Whole Foods · Upper West Side","store",40.7929,-73.9669,"Columbus Ave & W 97th St","","6ft $89.99 + tax, pre-bundled, carry it home (Dec 2025)","https://www.westsiderag.com/2025/12/11/what-are-you-paying-this-year-to-bring-home-a-christmas-tree-on-the-upper-west-side",1],
 ["nyc","Whole Foods Tribeca","store",40.7157,-74.0112,"270 Greenwich St","","7–8.5ft $90 + tax (Manhattan, Dec 2025)","https://tribecacitizen.com/",1],
 ["nyc","Home Depot · Staten Island","store",40.6145,-74.0835,"545 Targee St, Park Hill","Mon–Sat 6am–10pm, Sun 7am–8pm","Douglas, Fraser and Balsam firs","https://www.homedepot.com/",1],
-["nyc","Home Depot · Mariner's Harbor","store",40.6262,-74.1585,"2501 Forest Ave","Mon–Sat 6am–10pm, Sun 7am–8pm","","https://www.homedepot.com/",1]
+["nyc","Home Depot · Mariner's Harbor","store",40.6262,-74.1585,"2501 Forest Ave","Mon–Sat 6am–10pm, Sun 7am–8pm","","https://www.homedepot.com/",1],
 ["ldn", "Mistletoe & Pine · Balham", "lot", 51.44, -0.1527, "White Eagle Club, 211 Balham High Rd, SW17 7BQ", "Opens late Nov", "Free drink voucher with every tree", "https://mistletoeandpine.co.uk/locations/", 1],
 ["ldn", "Mistletoe & Pine · Clapham", "lot", 51.4517, -0.1459, "The Abbeville, 67–69 Abbeville Rd, SW4 9JW", "Mon–Fri 10:30am–8pm, Sat 9am–7pm, Sun 9am–6pm (2025)", "Free drink voucher with every tree", "https://mistletoeandpine.co.uk/location/clapham/", 1],
 ["ldn", "Mistletoe & Pine · Clapham South", "lot", 51.451, -0.1477, "The Avalon, 16 Balham Hill, SW12 9EB", "Opens late Nov", "Free drink voucher with every tree", "https://mistletoeandpine.co.uk/locations/", 1],
@@ -351,13 +380,14 @@ const RAW=[
 ["ldn", "Greenwich Christmas Trees", "lot", 51.479, -0.0118, "Straightsmouth & Roan St, Greenwich, SE10", "Check dates; also delivers to SE postcodes", "", "https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/", 1],
 ["ldn", "Hillingdon Rural Activities Garden Centre", "gc", 51.5265, -0.4605, "West Drayton Rd, Hillingdon, UB8 3JZ", "9am–4pm daily from early Dec (council listing)", "Council-run garden centre", "https://www.hillingdon.gov.uk/christmas-trees", 1]
 ];
-const SEED=RAW.map((r,i)=>({id:"s"+i,city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9]}));
+const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
+const SEED=RAW.map((r,i)=>({id:r[0]+"-"+slug(r[1]),city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9]}));
 const PRICE={
  ldn:{big:"£85",lbl:"6ft Nordmann fir, Pines and Needles list price (2026)",rows:[["6ft value Nordmann, Pines and Needles","£59"],["7ft premium Nordmann, Pines and Needles","£110"],["9ft premium Nordmann, Pines and Needles","£175"]]},
  nyc:{big:"$129–$245",lbl:"6–7ft fir at NYC stands, as reported",rows:[["6ft, Greg's Trees McCarren Park","$129"],["7ft Fraser, Urban Garden Center (2025)","$175"],["7ft Fraser, SoHo Trees (2025)","$200"],["Upper West Side 6–7ft range","$90–$200"]]}
 };
 const CONTACT="hello@findmychristmastree.com";
-const SOURCES=[["Time Out London","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london"],["Secret London","https://secretldn.com/where-to-buy-a-christmas-tree-in-london/"],["What The Redhead Said","https://whattheredheadsaid.com/christmas-trees-in-london/"],["Londonist","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london"],["Pines and Needles","https://www.pinesandneedles.com/pages/christmas-trees-near-me"],["Secret NYC","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/"],["Time Out New York","https://www.timeout.com/newyork/shopping/every-christmas-tree-store-worth-going-to-in-nyc"],["amNY","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/"],["Greg's Trees","https://www.gregstrees.com/"],["ABC7 New York","https://abc7ny.com/post/christmas-tree-shopping-around-nyc-prices-real-trees-holiday-season/18236427/"],["Gothamist","https://gothamist.com/"],["West Side Rag","https://www.westsiderag.com/"],["Greenpointers","https://greenpointers.com/"],["StreetEasy","https://streeteasy.com/blog/christmas-trees-nyc-best-cheapest/"],["Tribeca Citizen","https://tribecacitizen.com/"],["Roam Recs NYC 2026 guide","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-nyc"],["Shoots and Leaves","https://christmastrees.london/"],["Mistletoe & Pine","https://mistletoeandpine.co.uk/locations/"],["NYC Tree Shop","https://www.nyctreeshop.com/"],["Tree Riders NYC","https://www.treeridersnyc.com/"],["Greenpoint Trees","https://greenpointtrees.nyc/retail-locations/"],["Foley Firs","https://www.foleyfirs.com/contact"],["Roman Road LDN","https://romanroadlondon.com/where-to-buy-christmas-trees-in-east-london"],["Hackney City Farm","https://hackneycityfarm.co.uk/"],["The Curious Uptowner","https://www.thecuriousuptowner.com/post/here-s-where-to-buy-a-christmas-tree-in-harlem-and-beyond"],["London The Inside","https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/"],["Hillingdon Council","https://www.hillingdon.gov.uk/christmas-trees"],["Street map © OpenStreetMap contributors","https://www.openstreetmap.org/copyright"]];
+const SOURCES=[["Time Out London","https://www.timeout.com/london/shopping/where-to-buy-a-christmas-tree-in-london"],["Secret London","https://secretldn.com/where-to-buy-a-christmas-tree-in-london/"],["What The Redhead Said","https://whattheredheadsaid.com/christmas-trees-in-london/"],["Londonist","https://londonist.com/london/christmas-in-london/pick-your-own-christmas-trees-pyo-farms-london"],["Pines and Needles","https://www.pinesandneedles.com/pages/christmas-trees-near-me"],["Secret NYC","https://secretnyc.co/where-to-buy-a-christmas-tree-in-nyc/"],["Time Out New York","https://www.timeout.com/newyork/shopping/every-christmas-tree-store-worth-going-to-in-nyc"],["amNY","https://www.amny.com/entertainment/things-to-do/new-york-city-christmas-tree-shops-1-9687255/"],["Greg's Trees","https://www.gregstrees.com/"],["ABC7 New York","https://abc7ny.com/post/christmas-tree-shopping-around-nyc-prices-real-trees-holiday-season/18236427/"],["Gothamist","https://gothamist.com/"],["West Side Rag","https://www.westsiderag.com/"],["Greenpointers","https://greenpointers.com/"],["StreetEasy","https://streeteasy.com/blog/christmas-trees-nyc-best-cheapest/"],["Tribeca Citizen","https://tribecacitizen.com/"],["Roam Recs NYC 2026 guide","https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-nyc"],["Shoots and Leaves","https://christmastrees.london/"],["Mistletoe & Pine","https://mistletoeandpine.co.uk/locations/"],["NYC Tree Shop","https://www.nyctreeshop.com/"],["Tree Riders NYC","https://www.treeridersnyc.com/"],["Greenpoint Trees","https://greenpointtrees.nyc/retail-locations/"],["Foley Firs","https://www.foleyfirs.com/contact"],["Roman Road LDN","https://romanroadlondon.com/where-to-buy-christmas-trees-in-east-london"],["Hackney City Farm","https://hackneycityfarm.co.uk/"],["The Curious Uptowner","https://www.thecuriousuptowner.com/post/here-s-where-to-buy-a-christmas-tree-in-harlem-and-beyond"],["London The Inside","https://londontheinside.com/where-to-buy-a-christmas-tree-in-london/"],["Hillingdon Council","https://www.hillingdon.gov.uk/christmas-trees"]];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const svg=$("map"),world=$("world"),pinsG=$("pins"),labelsG=$("labels"),sheet=$("sheet");
@@ -388,65 +418,43 @@ function scr(lon,lat){const [px,py]=proj.f([lon,lat]);return[px*T.s+T.x,py*T.s+T
 function visible(){
  const q=$("q").value.trim().toLowerCase();
  const all=tab==="com"?community.filter(s=>s.city===city):SEED.filter(s=>s.city===city);
- return all.filter(s=>(tab==="com"||filter==="all"||s.kind===filter)&&(!q||(s.name+" "+s.addr).toLowerCase().includes(q)));
+ return all.filter(s=>(!q||(s.name+" "+s.addr).toLowerCase().includes(q))&&(tab==="com"||((!fOpen||openState(s)?.open)&&(!f24||openState(s)?.h24))));
 }
 
-// ---- street tiles (public site only; the artifact sandbox blocks outside images)
-const TILES=false,tilesG=document.getElementById("tiles"),tileEls=new Map();
-function drawTiles(){
- if(!TILES||!proj)return 0;
- const W=svg.clientWidth,H=svg.clientHeight,ppd=T.s*proj.k*1000; // screen px per degree of longitude
- const z=Math.min(19,Math.round(Math.log2(ppd*360/256)+.3));
- const on=z>=12;$("attr").hidden=!on;
- if(!on){if(tileEls.size){tilesG.innerHTML="";tileEls.clear()}return 0}
- const n=2**z,tx=lon=>(lon+180)/360*n,ty=lat=>(1-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/Math.PI)/2*n;
- const lonOf=x=>x/n*360-180,latOf=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
- const [l0,a0]=proj.inv([(0-T.x)/T.s,(0-T.y)/T.s]),[l1,a1]=proj.inv([(W-T.x)/T.s,(H-T.y)/T.s]);
- const X0=Math.floor(tx(l0)),X1=Math.floor(tx(l1)),Y0=Math.floor(ty(a0)),Y1=Math.floor(ty(a1));
- const keep=new Set();
- if((X1-X0+1)*(Y1-Y0+1)<=120)for(let x=X0;x<=X1;x++)for(let y=Y0;y<=Y1;y++){
-  const key=z+"/"+x+"/"+y;keep.add(key);
-  const [sx,sy]=scr(lonOf(x),latOf(y)),[ex,ey]=scr(lonOf(x+1),latOf(y+1));
-  let el=tileEls.get(key);
-  if(!el){el=document.createElementNS("http://www.w3.org/2000/svg","image");el.setAttribute("preserveAspectRatio","none");el.style.opacity=0;el.onload=()=>{el.style.opacity=1};
-   el.setAttribute("href",`https://tile.openstreetmap.org/${key}.png`);tilesG.appendChild(el);tileEls.set(key,el)}
-  el.setAttribute("x",sx.toFixed(1));el.setAttribute("y",sy.toFixed(1));el.setAttribute("width",(ex-sx+.6).toFixed(1));el.setAttribute("height",(ey-sy+.6).toFixed(1));
- }
- for(const [k,el] of tileEls)if(!keep.has(k)){el.remove();tileEls.delete(k)}
- return z;
-}
 function render(){
  if(!proj)return;
  world.setAttribute("transform",`translate(${T.x},${T.y}) scale(${T.s})`);
- const fs=T.s/T.min*0.7,tz=drawTiles();
- labelsG.innerHTML=!tz&&(city==="nyc"||fs>2)?GEO[city].map(([n,rings])=>{let best=rings[0];rings.forEach(r=>{if(r.length>best.length)best=r});let sx=0,sy=0;best.forEach(p=>{sx+=p[0];sy+=p[1]});const [x,y]=scr(sx/best.length,sy/best.length);return`<text class="blabel" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(n)}</text>`}).join(""):"";
+ const fs=T.s/T.min*0.7;
+ labelsG.innerHTML=(city==="nyc"||fs>2)?GEO[city].map(([n,rings])=>{let best=rings[0];rings.forEach(r=>{if(r.length>best.length)best=r});let sx=0,sy=0;best.forEach(p=>{sx+=p[0];sy+=p[1]});const [x,y]=scr(sx/best.length,sy/best.length);return`<text class="blabel" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${esc(n)}</text>`}).join(""):"";
  const items=visible().sort((a,b)=>(a.id===sel)-(b.id===sel)||b.lat-a.lat);
  const r=Math.min(1.25,(svg.clientWidth<600?0.62:0.85)+fs*0.07);
- pinsG.innerHTML=items.map(s=>{const [x,y]=scr(s.lon,s.lat);return`<g class="pin${s.precise?"":" area"}${s.kind==="com"?" com":""}${sel===s.id?" sel":""}" data-id="${esc(s.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r.toFixed(2)})" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/>${s.kind==="com"?'<circle class="bb" cx="2.6" cy="-7" r="1.9"/><circle class="bb" cx="-2" cy="-15" r="1.5"/>':""}${sel===s.id&&NUM[s.id]?`<text class="num" y="-4.5">${NUM[s.id]}</text>`:""}</g>`}).join("")+(draft?(()=>{const [x,y]=scr(draft.lon,draft.lat);return`<g class="pin com sel" transform="translate(${x},${y}) scale(1.3)"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/></g>`})():"");
+ pinsG.innerHTML=items.map(s=>{const [x,y]=scr(s.lon,s.lat);return`<g class="pin${s.precise?"":" area"}${s.kind==="com"?" com":""}${sel===s.id?" sel":""}" data-id="${esc(s.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${r.toFixed(2)})" tabindex="0" role="button" aria-label="${esc(s.name)}"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/>${s.kind==="com"?'<circle class="bb" cx="2.6" cy="-7" r="1.9"/><circle class="bb" cx="-2" cy="-15" r="1.5"/>':""}${sel===s.id&&NUM[s.id]?`<text class="num" y="-4.5">${NUM[s.id]}</text>`:""}</g>`}).join("")+(me&&me.city===city?(()=>{const [x,y]=scr(me.lon,me.lat);return`<g class="me" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle class="halo" r="16"/><circle class="dot" r="6.5"/></g>`})():"")+(draft?(()=>{const [x,y]=scr(draft.lon,draft.lat);return`<g class="pin com sel" transform="translate(${x},${y}) scale(1.3)"><circle class="glow" cy="-12" r="15"/><path class="t" d="${TREE}"/></g>`})():"");
 }
 function priceTag(s){const m=String(s.price||"").match(/[£$]\s?\d[\d,]*(\.\d+)?/g);if(!m)return"";const v=m.map(x=>[x[0],parseFloat(x.slice(1).replace(/[\s,]/g,""))]).sort((a,b)=>a[1]-b[1])[0];return(m.length>1||/from|start/i.test(s.price)?"from ":"")+v[0]+(v[1]%1?v[1].toFixed(2):v[1])}
 function hoursTag(s){const h=String(s.hours||"");if(/24 ?hours|24\/7/i.test(h))return"Open 24h";const m=h.match(/\d{1,2}(:\d\d)?\s?[ap]m\s?[–-]\s?\d{1,2}(:\d\d)?\s?[ap]m/i);return m?m[0]:""}
 function renderList(){
- const items=visible().sort((a,b)=>a.name.localeCompare(b.name));
+ const items=visible().sort(near&&me&&me.city===city?(a,b)=>distM(me,a)-distM(me,b):(a,b)=>a.name.localeCompare(b.name));setChips();
  NUM={};items.forEach((s,i)=>NUM[s.id]=i+1);
  const nc=community.filter(s=>s.city===city).length,no=SEED.filter(s=>s.city===city).length;
  $("n-off").textContent=no;$("n-com").textContent=nc;
- $("list").innerHTML=items.map((s,i)=>`<li><button data-id="${esc(s.id)}" class="${sel===s.id?"sel":""}"><span class="i">${i+1}</span><span class="n">${esc(s.name)}${s.kind==="com"?' <span class="tag fill">'+esc(s.sub||"community")+'</span>':""}</span>${priceTag(s)?`<span class="p">${esc(priceTag(s))}</span>`:""}<span class="a">${esc(s.addr)}</span><span class="m"><span>${esc(s.kind==="com"?(s.price?"Saw "+s.price:"Community pin"):KIND[s.kind])}</span>${hoursTag(s)?`<b>${esc(hoursTag(s))}</b>`:""}${s.precise?"":"<span>Area pin</span>"}</span></button></li>`).join("")||(tab==="com"&&!$("q").value?`<li class="sec note">No community pins in ${city==="ldn"?"London":"New York"} yet. Know a bodega, corner shop or street stand selling trees? Tap <b>+ Pin your spot</b>.</li>`:'<li class="sec note">Nothing matches. Try another filter.</li>');
+ $("list").innerHTML=items.map((s,i)=>`<li><button data-id="${esc(s.id)}" class="${sel===s.id?"sel":""}"><span class="i">${i+1}</span><span class="n">${esc(s.name)}${s.kind==="com"?' <span class="tag fill">'+esc(s.sub||"community")+'</span>':""}</span>${priceTag(s)?`<span class="p">${esc(priceTag(s))}</span>`:""}<span class="a">${esc(s.addr)}</span><span class="m">${walkTag(s)&&near?`<span class="walk">${esc(walkTag(s))}</span>`:""}${(()=>{const L=latest(s.id);return L?`<span class="st ${L.s}">${esc(STATUS[L.s])} · ${ago(L.t)}</span>`:""})()}<span>${esc(s.kind==="com"?(s.price?"Saw "+s.price:"Community pin"):KIND[s.kind])}</span>${(()=>{const o=openState(s);return o?`<span class="${o.open?"on":"off"}">${esc(o.open?(o.h24?"Open 24h":"Open now"):o.label)}</span>`:(hoursTag(s)?`<b>${esc(hoursTag(s))}</b>`:"")})()}${s.precise?"":"<span>Area pin</span>"}</span></button></li>`).join("")||(tab==="com"&&!$("q").value?`<li class="sec note">No community pins in ${city==="ldn"?"London":"New York"} yet. Know a bodega, corner shop or street stand selling trees? Tap <b>+ Pin your spot</b>.</li>`:`<li class="sec note">${fOpen||f24?"Nothing we know is open right now matches. Many places don't publish hours, so try turning off the filter.":"Nothing matches. Try another search."}</li>`);
 }
 function renderPrice(){}
 function renderChips(){filter="all"}
 function setSheet(state){sheet.classList.toggle("full",state==="full");sheet.classList.toggle("form",state==="form");$("handle").setAttribute("aria-expanded",state==="full");$("hlabel").textContent=state==="full"?"Show map":state==="form"?"Add a spot":`${visible().length} ${tab==="com"?"community spots":"places"} · Show list`;$("sbody").hidden=state==="form";$("form").hidden=state!=="form";$("tabs").hidden=state==="form";if(state==="full")$("detail").hidden=true}
 const sheetState=()=>sheet.classList.contains("full")?"full":sheet.classList.contains("form")?"form":"peek";
 function closeDetail(){sel=null;$("detail").hidden=true;render();renderList()}
-function showDetail(id){
+function showDetail(id,keep){
  sel=id;const s=[...SEED,...community].find(x=>x.id===id);const d=$("detail");
  if(!s){closeDetail();return}
  const where=s.kind==="com"?(s.addr&&s.addr!=="Pinned on the map"?`${s.addr} ${city==="ldn"?"London":"New York"}`:`${s.lat},${s.lon}`):`${s.name.replace(" · "," ")} ${s.addr} ${city==="ldn"?"London":"New York"}`;
- const own=s.kind==="com"&&mine.some(m=>m.id===s.id);
- d.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(s.name)}</h3><span class="tag ${s.kind==="com"?"fill":""}">${esc(s.kind==="com"?s.sub||KIND.com:KIND[s.kind])}</span> ${s.precise?"":'<span class="tag soft">area pin</span>'}
- <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}</dl>
- <a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>${s.url&&/^https:\/\//.test(s.url)?`<a class="go ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Website</a>`:""}${own?'<button class="go ghost" id="rm">Remove my pin</button>':""}`;
- d.hidden=false;render();renderList();
+ const own=s.kind==="com"&&mine.some(m=>m.id===s.id),cur=s.city==="ldn"?"£":"$";
+ d.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(s.name)}</h3><span class="tag ${s.kind==="com"?"fill":""}">${esc(s.kind==="com"?s.sub||KIND.com:KIND[s.kind])}</span> ${s.precise?"":'<span class="tag soft">area pin</span>'}${(()=>{const o=openState(s);return o?`<span class="open ${o.open?"on":"off"}">${esc(o.label)}</span>`:""})()}${walkTag(s)?`<span class="open">· ${esc(walkTag(s))}</span>`:""}
+ <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}${(()=>{const L=latest(s.id);return L?`<dt>Latest</dt><dd><span class="st ${L.s}">${esc(STATUS[L.s])}</span> · ${ago(L.t)}${L.n>1?` · ${L.n} people`:""}</dd>`:""})()}${paidSummary(s.id,cur)?`<dt>People paid</dt><dd>${paidSummary(s.id,cur)}</dd>`:""}</dl>${storyFor(s)?`<p class="story">${esc(storyFor(s))}</p>`:""}
+ <a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>${s.url&&/^https:\/\//.test(s.url)?`<a class="go ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Website</a>`:""}${own?'<button class="go ghost" id="rm">Remove my pin</button>':""}
+ <div class="fb"><h5>Been here? Tell others</h5><div class="chips">${Object.entries(STATUS).map(([k,v])=>`<button data-st="${k}">${v}</button>`).join("")}<button data-paid="1">What I paid</button></div>
+ <div class="paid" id="paidform" hidden><select id="p-h" aria-label="Tree height">${HEIGHTS.map(h=>`<option${h==="6ft"?" selected":""}>${h}</option>`).join("")}</select><input id="p-v" type="number" inputmode="decimal" min="1" max="4999" placeholder="${cur}" aria-label="Price paid"><button id="p-save">Add</button></div><div class="thanks" id="fbmsg"></div></div>`;
+ d.hidden=false;if(!keep){render();renderList()}
 }
 function focusOn(s){
  const W=svg.clientWidth,H=svg.clientHeight,I=insets();
@@ -454,8 +462,109 @@ function focusOn(s){
  const [x2,y2]=scr(s.lon,s.lat),tx=I.l+(W-I.l-I.r)/2,ty=wide()?H*0.45:Math.max(70,(H-I.b-240)*0.6+40);
  T.x+=tx-x2;T.y+=ty-y2;render();
 }
-function setCity(c){city=c;sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState())}
+function setCity(c){city=c;if(typeof countdown==="function")countdown();sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState())}
 function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
+// ---- time, hours and open-now
+const TZ={ldn:"Europe/London",nyc:"America/New_York"};
+const DAYS=["mon","tue","wed","thu","fri","sat","sun"],MON={nov:11,dec:12,jan:1};
+function nowIn(c){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:TZ[c],weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23",day:"numeric",month:"numeric"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ return{dow:DAYS.indexOf(p.weekday.toLowerCase().slice(0,3)),mins:+p.hour*60+ +p.minute,md:+p.month*100+ +p.day,month:+p.month,day:+p.day}}
+function toMin(h,m,ap){h=+h;m=+(m||0);if(ap){ap=ap.toLowerCase();if(h===12)h=0;if(ap==="pm")h+=12}return h*60+m}
+const HCACHE=new Map();
+function parseHours(str){
+ if(HCACHE.has(str))return HCACHE.get(str);
+ const h=String(str||""),low=h.toLowerCase(),out={h24:/24 ?hours|24\/7|open 24/.test(low),rules:[],from:0,to:0};
+ const md=(d,m)=>MON[m.slice(0,3).toLowerCase()]*100+ +d;
+ let m=h.match(/(\d{1,2})\s*(Nov|Dec)[a-z]*\s*[–-]\s*(\d{1,2})\s*(Nov|Dec|Jan)/i);
+ if(m){out.from=md(m[1],m[2]);out.to=md(m[3],m[4]);if(out.to<out.from)out.to+=1300}
+ else{const f=h.match(/(?:from|opens?)\s+(?:[A-Za-z]{3}\s+)?(\d{1,2})\s*(Nov|Dec)/i);if(f)out.from=md(f[1],f[2]);const u=h.match(/(?:until|to|till)\s+(\d{1,2})\s*(Nov|Dec)/i);if(u)out.to=md(u[1],u[2])}
+ h.split(/[,;]/).forEach(seg=>{
+  const tm=seg.match(/(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*[–-]\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)/i);if(!tm)return;
+  let e=toMin(tm[4],tm[5],tm[6]),s=toMin(tm[1],tm[2],tm[3]||tm[6]);if(!tm[3]&&s>e)s=toMin(tm[1],tm[2],"am");if(e<=s)e+=1440;
+  let days=null;const l=seg.toLowerCase();
+  const dm=l.match(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s*(?:[–-]|to)\s*(mon|tue|wed|thu|fri|sat|sun)/);
+  if(dm){days=[];let i=DAYS.indexOf(dm[1]);const j=DAYS.indexOf(dm[2]);for(let k=0;k<7;k++){days.push(i);if(i===j)break;i=(i+1)%7}}
+  else if(/weekend/.test(l))days=[5,6];else if(/weekday/.test(l))days=[0,1,2,3,4];
+  else if(!/daily|every ?day/.test(l)){const all=[...l.matchAll(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/g)].map(x=>DAYS.indexOf(x[1]));if(all.length)days=all}
+  out.rules.push({days,s,e});
+ });
+ HCACHE.set(str,out);return out;
+}
+const fmtT=m=>{m=m%1440;const h=Math.floor(m/60),mm=m%60,ap=h>=12?"pm":"am",h12=h%12||12;return h12+(mm?":"+String(mm).padStart(2,"0"):"")+ap};
+function openState(s){
+ if(!s||s.kind==="com")return null;const H=parseHours(s.hours),n=nowIn(s.city);
+ if(H.to&&n.md>H.to&&n.month!==1)return{open:false,label:"Closed for the season"};
+ if(H.from&&n.md<H.from)return{open:false,label:"Opens "+(H.from%100)+(H.from>1200?" Dec":" Nov")};
+ if(H.h24)return{open:true,h24:true,label:"Open 24h"};
+ if(!H.rules.length)return null;
+ const prev=(n.dow+6)%7;
+ for(const r of H.rules){
+  if((!r.days||r.days.includes(n.dow))&&n.mins>=r.s&&n.mins<r.e)return{open:true,label:"Open now · until "+fmtT(r.e)};
+  if(r.e>1440&&(!r.days||r.days.includes(prev))&&n.mins<r.e-1440)return{open:true,label:"Open now · until "+fmtT(r.e)};
+ }
+ const today=H.rules.filter(r=>(!r.days||r.days.includes(n.dow))&&r.s>n.mins).sort((a,b)=>a.s-b.s)[0];
+ return{open:false,label:today?"Closed · opens "+fmtT(today.s):"Closed now"};
+}
+// ---- countdown
+function countdown(){const n=nowIn(city),left=n.month===12?25-n.day:n.month===11?30-n.day+25:-1;
+ $("cd").innerHTML=n.month===12&&n.day===25?"<b>Happy Christmas.</b> See you next year.":n.month===12&&n.day>25||n.month===1?"Lots are closed for the year. See you in November.":left===1?"<b>Christmas Eve tomorrow.</b> Most lots close on the 23rd or 24th.":left===0?"<b>It's Christmas Eve.</b> Last chance, most lots close today.":left>0?`<b>${left} days to Christmas</b> · most lots close 23–24 Dec`:"";}
+// ---- near me
+const BOUNDS={ldn:[51.25,51.72,-0.56,0.36],nyc:[40.45,40.95,-74.3,-73.65]};
+let me=null,near=false,fOpen=false,f24=false,toastT=0;
+function toast(msg,ms=3200){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);if(ms)toastT=setTimeout(()=>t.hidden=true,ms)}
+function distM(a,b){const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function walkTag(s){if(!me||me.city!==s.city)return"";const d=distM(me,s)*1.25,m=Math.round(d/80);return m<1?"Right here":m<=60?m+" min walk":(d/1000).toFixed(1)+" km"}
+function setChips(){$("c-near").setAttribute("aria-pressed",near);$("c-open").setAttribute("aria-pressed",fOpen);$("c-24").setAttribute("aria-pressed",f24);$("zme").classList.toggle("on",near);$("fchips").querySelectorAll("#c-open,#c-24").forEach(b=>b.hidden=tab==="com")}
+function locate(){
+ if(near){near=false;setChips();renderList();render();return}
+ if(!navigator.geolocation){toast("Your browser can't share location here.");return}
+ toast("Finding you…",0);
+ navigator.geolocation.getCurrentPosition(p=>{
+  const pt={lat:p.coords.latitude,lon:p.coords.longitude},c=Object.keys(BOUNDS).find(k=>{const b=BOUNDS[k];return pt.lat>b[0]&&pt.lat<b[1]&&pt.lon>b[2]&&pt.lon<b[3]});
+  if(!c){$("toast").hidden=true;toast("You don't seem to be in London or New York right now, so there's nothing near you on this map yet.",5000);return}
+  me={...pt,city:c};near=true;$("toast").hidden=true;if(c!==city)setCity(c);setChips();closeDetail();
+  const [x,y]=scr(me.lon,me.lat),I=insets(),W=svg.clientWidth,H=svg.clientHeight;if(T.s<T.min*5)zoomAt(T.min*5/T.s,x,y);const [x2,y2]=scr(me.lon,me.lat);T.x+=I.l+(W-I.l-I.r)/2-x2;T.y+=(wide()?H/2:(H-I.b)/2)-y2;
+  renderList();render();setSheet(wide()?"full":"peek");
+  const first=visible().sort((a,b)=>distM(me,a)-distM(me,b))[0];if(first&&!wide())toast("Nearest: "+first.name+" · "+walkTag(first),4500);
+ },err=>{toast(err.code===1?"Location is blocked. Allow it in your browser settings, or search by area instead.":"Couldn't find your location. Try again, or search by area.",5000)},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+// ---- community feedback: status reports and what people paid
+const STATUS={still:"Trees in stock",low:"Running low",sold:"Sold out",up:"Prices up"};
+const HEIGHTS=["Tabletop","4ft","5ft","6ft","7ft","8ft","9ft+"];
+let REP={},PAID={};
+function setFeedback(reps,paids){
+ const now=Date.now();REP={};PAID={};
+ (reps||[]).forEach(r=>{if(!r||typeof r.i!=="string"||!STATUS[r.s]||!(r.t>now-5*864e5))return;(REP[r.i]=REP[r.i]||[]).push(r)});
+ (paids||[]).forEach(r=>{if(!r||typeof r.i!=="string"||!HEIGHTS.includes(r.h)||!(r.p>0&&r.p<5000)||!(r.t>now-60*864e5))return;(PAID[r.i]=PAID[r.i]||[]).push(r)});
+ Object.values(REP).forEach(a=>a.sort((x,y)=>y.t-x.t));
+ renderList();if(sel&&!$("detail").hidden&&!document.activeElement?.closest?.(".paid"))showDetail(sel,true);
+}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<2?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"};
+function latest(id){const a=REP[id];if(!a||!a.length)return null;const r=a[0];if(Date.now()-r.t>72*36e5)return null;const same=a.filter(x=>x.s===r.s&&Date.now()-x.t<72*36e5).length;return{...r,n:same}}
+function paidSummary(id,cur){const a=PAID[id];if(!a||!a.length)return"";const by={};a.forEach(r=>(by[r.h]=by[r.h]||[]).push(r.p));
+ return Object.entries(by).sort((x,y)=>y[1].length-x[1].length).slice(0,3).map(([h,ps])=>{ps.sort((x,y)=>x-y);const lo=ps[0],hi=ps[ps.length-1];return`${h}: ${cur}${lo}${hi>lo?"–"+cur+hi:""}`+` <span style="color:var(--dim)">(${ps.length})</span>`}).join("<br>")}
+function canSend(key){try{const m=JSON.parse(localStorage.getItem("ctf-sent")||"{}");if(m[key]&&Date.now()-m[key]<10*60000)return false;m[key]=Date.now();localStorage.setItem("ctf-sent",JSON.stringify(m))}catch(e){}return true}
+// ---- seller stories (only facts from the sources listed in the info panel)
+const STORIES=[
+ ["Greg's Trees","Greg Walsh grew up in Queens, taught special ed, and has sold trees in the city for nearly four decades. He grows a beard for the season and plays Santa at his stands."],
+ ["Greenpoint Trees","Run by a Greenpoint native since 1990. The original stand on Manhattan Ave and Calyer St is still going."],
+ ["Uptown X-Mas Trees","The sellers come down for the season and live in rented Harlem apartments from Thanksgiving to Christmas. The 90th & Columbus hut alone moves around 1,500 to 2,000 trees."],
+ ["Urban Garden Center","Selling trees is a family business here, going for more than half a century. It now sits under the Park Avenue tracks."],
+ ["Old First Nursery School","Every dollar goes to Old First, the oldest cooperative preschool in New York City."],
+ ["Camden Garden Centre","A charity garden centre that gives jobs to Londoners who've had a hard start."],
+ ["Hackney Wickmas","£5 from every tree goes to Stepney City Farm."],
+ ["Hackney City Farm","Buying here helps keep the farm going."],
+ ["Mistletoe & Pine","Pitches sit outside local pubs, and every tree comes with a voucher for a free drink inside."],
+ ["Belham Primary","A school fundraiser. The firs come from sustainable plantations in Denmark and Scotland."],
+ ["Shoots and Leaves","Hammersmith & Fulham council says local schools benefit when you buy a tree at its park pitches."],
+ ["Paradise Florist","Cash only, and usually one of the cheaper options in North Brooklyn."],
+ ["Tree Riders","They deliver by bike."]
+];
+const storyFor=s=>(STORIES.find(([k])=>s.name.startsWith(k))||[])[1]||"";
+// ---- tree guide
+const SPECIES=[["Nordmann fir","London's favourite","Glossy dark needles that stay on the longest and are soft to touch. Not much scent. The safe choice if it's going up early."],["Fraser fir","New York's favourite","Strong pine smell, firm branches for ornaments and good needle hold. Slim shape suits a small flat."],["Balsam fir","Most fragrant","The classic Christmas smell and usually the cheapest on a New York corner. Drops needles sooner, so buy it in December."],["Noble fir","Heavy ornaments","Silvery blue needles and stiff, layered branches that hold weight. Lasts well, costs more."],["Norway spruce","Old-school British","That traditional pine-forest smell and the lowest price in London. Sheds fast in a warm room, so buy close to Christmas."],["Douglas fir","Soft and sweet","Soft needles and a sweet, citrusy smell. A good middle ground on price."]];
+$("species").innerHTML=SPECIES.map(([n,t,d])=>`<dt>${n}<span>${t}</span></dt><dd>${d}</dd>`).join("");
+function setGuide(on){$("guide").hidden=!on;if(on)setAbout(false)}
 // pan / zoom
 const ptrs=new Map();let moved=0,last=null,pinch=null;let downT=null;
 function zoomAt(f,cx,cy){const s=Math.max(T.min,Math.min(T.s*f,T.min*220));f=s/T.s;T.x=cx-(cx-T.x)*f;T.y=cy-(cy-T.y)*f;T.s=s;render()}
@@ -486,10 +595,19 @@ $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("city").addEventListener("change",e=>setCity(e.target.value));
 $("q").addEventListener("input",()=>{render();renderList()});
 $("list").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;const s=[...SEED,...community].find(x=>x.id===b.dataset.id);if(!s)return;setSheet("peek");showDetail(s.id);requestAnimationFrame(()=>setTimeout(()=>focusOn(s),wide()?0:260))});
-$("detail").addEventListener("click",async e=>{if(e.target.closest(".x"))closeDetail();if(e.target.id==="rm"){mine=mine.filter(m=>m.id!==sel);closeDetail();await saveMine()}});
+$("detail").addEventListener("click",async e=>{if(e.target.closest(".x"))closeDetail();
+ const st=e.target.closest("[data-st]"),msg=$("fbmsg");
+ if(st&&sel){const id=sel;if(!canSend(id+":"+st.dataset.st)){msg.textContent="Thanks, you've already said that recently.";return}msg.textContent="Sending…";try{await sendReport(id,st.dataset.st);if(sel===id){showDetail(id,true);$("fbmsg").textContent="Thanks, that'll help the next person."}}catch(err){msg.textContent=err.message||"Couldn't send that, try again."}}
+ if(e.target.closest("[data-paid]")){$("paidform").hidden=false;$("p-v").focus()}
+ if(e.target.id==="p-save"&&sel){const id=sel,h=$("p-h").value,p=Math.round(parseFloat($("p-v").value)*100)/100;if(!(p>0&&p<5000)){msg.textContent="Add the price you paid.";return}if(!canSend(id+":paid")){msg.textContent="Thanks, you've added a price here recently.";return}msg.textContent="Sending…";try{await sendPaid(id,h,p);if(sel===id){showDetail(id,true);$("fbmsg").textContent="Added. Thanks for sharing."}}catch(err){msg.textContent=err.message||"Couldn't send that, try again."}}if(e.target.id==="rm"){mine=mine.filter(m=>m.id!==sel);closeDetail();await saveMine()}});
 // about
 function setAbout(on){$("about").hidden=!on;$("infobtn").setAttribute("aria-expanded",on)}
-$("infobtn").onclick=()=>setAbout($("about").hidden);$("aboutx").onclick=()=>setAbout(false);
+$("infobtn").onclick=()=>{setGuide(false);setAbout($("about").hidden)};
+$("guidex").onclick=()=>setGuide(false);$("c-guide").onclick=()=>setGuide($("guide").hidden);
+$("c-near").onclick=locate;$("zme").onclick=locate;
+$("c-open").onclick=()=>{fOpen=!fOpen;if(fOpen)f24=false;setChips();closeDetail();if(sheetState()==="peek")setSheet("peek")};
+$("c-24").onclick=()=>{f24=!f24;if(f24)fOpen=false;setChips();closeDetail();if(sheetState()==="peek")setSheet("peek")};
+countdown();setInterval(()=>{countdown();if(fOpen||f24){renderList();render()}},60000);$("aboutx").onclick=()=>setAbout(false);
 $("srcs").innerHTML=SOURCES.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
 $("mailaddr").textContent=CONTACT;
 $("copymail").onclick=async()=>{try{await navigator.clipboard.writeText(CONTACT);$("copymail").textContent="Copied"}catch(e){$("copymail").textContent="Select and copy"}};
@@ -533,7 +651,14 @@ async function loadPins(){
   serverOwn=new Set(mineNow.map(p=>p.id));mine=mineNow;canShare=true;merge();
  }catch(e){}
 }
-async function initDb(){await loadPins();setInterval(()=>{if(!drop)loadPins()},60000)}
+
+// status reports and prices via /api/reports
+async function loadFb(){try{const r=await fetch("/api/reports",{cache:"no-store"});if(!r.ok)return;const j=await r.json();setFeedback(j.reports,j.paid)}catch(e){}}
+async function postFb(body){let r;try{r=await fetch("/api/reports",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})}catch(e){throw new Error("Couldn't reach the server, try again.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Couldn't send that, try again.");await loadFb()}
+const sendReport=(i,s)=>postFb({type:"r",i,s});
+const sendPaid=(i,h,p)=>postFb({type:"p",i,h,p});
+async function initDb(){await Promise.all([loadPins(),loadFb()]);setInterval(()=>{if(!drop){loadPins();loadFb()}},60000)}
 setSheet("peek");
 fetch("geo.json").then(r=>r.json()).then(g=>{GEO=g;setCity(city);initDb()}).catch(()=>{$("hlabel").textContent="Map failed to load. Refresh to try again."});
 }
