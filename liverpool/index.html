@@ -828,7 +828,11 @@ const Snow=(()=>{
  size();
  return{toggle,get on(){return on}};
 })();
-$("snowbtn").onclick=()=>{const v=!Snow.on;Snow.toggle(v);$("snowbtn").setAttribute("aria-pressed",v);$("snowbtn").setAttribute("aria-label",v?"Stop the snow":"Make it snow");try{localStorage.setItem("ctf-snow",v?"1":"")}catch(e){}};
+const setSnow=v=>{Snow.toggle(v);$("snowbtn").setAttribute("aria-pressed",v);$("snowbtn").setAttribute("aria-label",v?"Stop the snow":"Make it snow")};
+$("snowbtn").onclick=()=>{const v=!Snow.on;setSnow(v);try{localStorage.setItem("ctf-snow",v?"1":"0")}catch(e){}};
+{let pref=null;try{pref=localStorage.getItem("ctf-snow")}catch(e){}
+ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(pref!=="0"&&!calm)setSnow(true)}
 // shared pins via /api/pins (Cloudflare Pages Function + KV)
 let KEY="",serverOwn=new Set();
 try{KEY=localStorage.getItem("ctf-key")||"";if(!KEY){KEY=crypto.getRandomValues(new Uint32Array(4)).join("-");localStorage.setItem("ctf-key",KEY)}}catch(e){KEY="k"+Math.random().toString(36).slice(2)}
