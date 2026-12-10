@@ -865,7 +865,7 @@ const sendReport=(i,s)=>postFb({type:"r",i,s});
 const sendPaid=(i,h,p)=>postFb({type:"p",i,h,p});
 async function initDb(){await Promise.all([loadPins(),loadFb()]);setInterval(()=>{if(!drop){loadPins();loadFb()}},60000)}
 setSheet("peek");
-setCity(city,true).then(initDb).catch(()=>{$("hlabel").textContent="Map failed to load. Refresh to try again."});
+(WEB&&!START?Promise.race([fetch("/api/near").then(r=>r.json()).then(j=>{if(CITIES[j.city])city=j.city}),new Promise(r=>setTimeout(r,900))]).catch(()=>{}):Promise.resolve()).then(()=>setCity(city,true)).then(initDb).catch(()=>{$("hlabel").textContent="Map failed to load. Refresh to try again."});
 if(WEB)addEventListener("popstate",()=>{const c=Object.keys(CITIES).find(k=>location.pathname.startsWith("/"+CITIES[k].slug));if(c&&c!==city)setCity(c,true)});
 }
 </script>
