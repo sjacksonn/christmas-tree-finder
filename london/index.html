@@ -583,7 +583,7 @@ function focusOn(s,nozoom){
  T.x+=tx-x2;T.y+=ty-y2;render();
 }
 async function setCity(c,fromNav){await loadGeo(c);city=c;renderIntro();if(WEB&&!fromNav){const u="/"+CITIES[c].slug+"/";if(location.pathname!==u)history.pushState({c},"",u)}if(WEB)document.title=pageTitle(c);if(typeof countdown==="function")countdown();sel=null;$("detail").hidden=true;$("city").value=c;try{localStorage.setItem("ctf-city",c)}catch(e){}drawWorld();renderChips();renderList();renderPrice();if(sheetState()!=="form")setSheet(sheetState());openFirst()}
-function openFirst(){if(!wide()||drop)return;const s=visible().sort((a,b)=>a.name.localeCompare(b.name))[0];if(s){showDetail(s.id);focusOn(s,SEED.filter(x=>x.city===city).length<40)}}
+function openFirst(){if(!wide()||drop)return;setSheet("full")}
 function setTab(t){tab=t;$("t-off").setAttribute("aria-selected",t==="off");$("t-com").setAttribute("aria-selected",t==="com");closeDetail();renderChips();renderPrice();renderList();render();if(sheetState()==="peek")setSheet("peek")}
 // ---- time, hours and open-now
 
