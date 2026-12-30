@@ -237,7 +237,7 @@ ul.list .m .walk{color:var(--ink);font-weight:700}
 <canvas id="snow" class="snow" hidden aria-hidden="true"></canvas>
 <script>
 {
-const KIND={lot:"Pop-up lot",gc:"Garden centre",mkt:"Market",store:"Big store",farm:"Farm",com:"Community pin"};
+const KIND={lot:"Pop-up lot",del:"Delivery only",gc:"Garden centre",mkt:"Market",store:"Big store",farm:"Farm",com:"Community pin"};
 const PN="https://www.pinesandneedles.com/pages/christmas-trees-near-me";
 const PNP="6ft Nordmann from £85 (value 6ft £59)";
 const CF="https://www.thechristmasforest.co.uk/";
@@ -435,7 +435,7 @@ const RAW=[
 ["edi", "CrimboTrees", "lot", 55.9387, -3.25209, "The Jenners Depository, 140 Balgreen Rd, EH12 5XQ", "Check 2026 dates", "Nordmann and Norway spruce, 4–10ft", "https://list.co.uk/news/2032/where-to-buy-christmas-trees-in-edinburgh-and-glasgow", 1],
 ["edi", "Real Christmas Trees, Mayfield Road", "lot", 55.93027, -3.17631, "64 Mayfield Rd, EH9", "Check 2026 dates", "Yard running since 1985", "https://www.inkl.com/news/real-christmas-trees-in-edinburgh-eight-places-selling-and-delivering-this-year", 1],
 ["edi", "Off Yer Tree", "lot", 55.93857, -3.22935, "51 Gorgie Rd", "Check 2026 dates", "", "https://www.inkl.com/news/real-christmas-trees-in-edinburgh-eight-places-selling-and-delivering-this-year", 1],
-["edi", "JDS · The Christmas Hut", "lot", 55.8597, -3.1983, "Midlothian Innovation Centre, Roslin, EH25 9RE", "Collection in season", "Nordmann 4ft £50, 6ft £72, 8ft £92, 9ft £113 (2026)", "https://www.jdsgardening.co.uk/christmas-trees.html", 0],
+["edi", "The Christmas Hut", "del", 55.8597, -3.1983, "Yard J, Midlothian Innovation Centre, Roslin, EH25 9RE", "Delivers and puts the tree up. No collection from the yard right now", "Nordmann 4ft £52, 6ft £74, 8ft £94, 9ft £115. Delivery extra", "https://www.christmastreesdelivery.co.uk", 0, "0131 664 2143"],
 ["edi", "Dobbies Edinburgh", "gc", 55.89529, -3.09894, "Melville Nursery, Lasswade, EH18 1AZ", "Store hours", "Premium Nordmann from £24.99 (Dobbies 2026 range)", "https://www.dobbies.com/christmas/our-real-tree-range", 1],
 ["edi", "Conifox Christmas Trees", "farm", 55.95204, -3.39465, "Conifox, Kirkliston", "Check 2026 dates", "Next to Edinburgh Airport", "https://list.co.uk/news/2032/where-to-buy-christmas-trees-in-edinburgh-and-glasgow", 1],
 ["la", "Mr. Jingles · Original Farmers Market", "lot", 34.07193, -118.36027, "6333 W 3rd St, 90036", "From 21 Nov", "", "https://roamrecs.com/guide/best-places-to-buy-a-christmas-tree-los-angeles", 1],
@@ -491,7 +491,7 @@ const RAW=[
 ["edi", "Annan Claremont Christmas Trees", "lot", 55.9702, -3.158, "8 Claremont Park, Leith Links, EH6 7PJ", "Check 2026 dates", "Long-running Leith Links pitch", "https://edinburgh.cylex-uk.co.uk/christmas-tree-growers-merchants/", 1]
 ];
 const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,70);
-const SEED=RAW.map((r,i)=>({id:r[0]+"-"+slug(r[1]),city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9]}));
+const SEED=RAW.map((r,i)=>({id:r[0]+"-"+slug(r[1]),city:r[0],name:r[1],kind:r[2],lat:r[3],lon:r[4],addr:r[5],hours:r[6],price:r[7],url:r[8],precise:!!r[9],tel:r[10]||""}));
 const PRICE={
  ldn:{big:"£85",lbl:"6ft Nordmann fir, Pines and Needles list price (2026)",rows:[["6ft value Nordmann, Pines and Needles","£59"],["7ft premium Nordmann, Pines and Needles","£110"],["9ft premium Nordmann, Pines and Needles","£175"]]},
  nyc:{big:"$129–$245",lbl:"6–7ft fir at NYC stands, as reported",rows:[["6ft, Greg's Trees McCarren Park","$129"],["7ft Fraser, Urban Garden Center (2025)","$175"],["7ft Fraser, SoHo Trees (2025)","$200"],["Upper West Side 6–7ft range","$90–$200"]]}
@@ -570,7 +570,7 @@ function showDetail(id,keep){
  const where=s.kind==="com"?(s.addr&&s.addr!=="Pinned on the map"?`${s.addr} ${CITIES[city].n}`:`${s.lat},${s.lon}`):`${s.name.replace(" · "," ")} ${s.addr} ${CITIES[city].n}`;
  const own=s.kind==="com"&&mine.some(m=>m.id===s.id),cur=CITIES[s.city].cur;
  d.innerHTML=`<button class="x" aria-label="Close">×</button><h3>${esc(s.name)}</h3><span class="tag ${s.kind==="com"?"fill":""}">${esc(s.kind==="com"?s.sub||KIND.com:KIND[s.kind])}</span> ${s.precise?"":'<span class="tag soft">area pin</span>'}${(()=>{const o=openState(s);return o?`<span class="open ${o.open?"on":"off"}">${esc(o.label)}</span>`:""})()}${walkTag(s)?`<span class="open">· ${esc(walkTag(s))}</span>`:""}
- <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}${(()=>{const L=latest(s.id);return L?`<dt>Latest</dt><dd><span class="st ${L.s}">${esc(STATUS[L.s])}</span> · ${ago(L.t)}${L.n>1?` · ${L.n} people`:""}</dd>`:""})()}${paidSummary(s.id,cur)?`<dt>People paid</dt><dd>${paidSummary(s.id,cur)}</dd>`:""}</dl>${storyFor(s)?`<p class="story">${esc(storyFor(s))}</p>`:""}
+ <dl class="kv"><dt>Where</dt><dd>${esc(s.addr||"Pinned on map")}</dd>${s.kind==="com"?`<dt>Added by</dt><dd>${esc(s.by)}</dd>`:`<dt>Hours</dt><dd>${esc(s.hours||"Not published, check before you go")}</dd>`}<dt>Price</dt><dd>${esc(s.price||"Not published")}</dd>${s.tel?`<dt>Phone</dt><dd><a href="tel:${esc(s.tel.replace(/\s/g,""))}">${esc(s.tel)}</a></dd>`:""}${s.note?`<dt>Note</dt><dd>${esc(s.note)}</dd>`:""}${(()=>{const L=latest(s.id);return L?`<dt>Latest</dt><dd><span class="st ${L.s}">${esc(STATUS[L.s])}</span> · ${ago(L.t)}${L.n>1?` · ${L.n} people`:""}</dd>`:""})()}${paidSummary(s.id,cur)?`<dt>People paid</dt><dd>${paidSummary(s.id,cur)}</dd>`:""}</dl>${storyFor(s)?`<p class="story">${esc(storyFor(s))}</p>`:""}
  <a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Directions</a>${s.url&&/^https:\/\//.test(s.url)?`<a class="go ghost" href="${esc(s.url)}" target="_blank" rel="noopener">Website</a>`:""}${own?'<button class="go ghost" id="rm">Remove my pin</button>':""}
  <div class="fb"><h5>Been here? Tell others</h5><div class="chips">${Object.entries(STATUS).map(([k,v])=>`<button data-st="${k}">${v}</button>`).join("")}<button data-paid="1">What I paid</button></div>
  <div class="paid" id="paidform" hidden><select id="p-h" aria-label="Tree height">${HEIGHTS.map(h=>`<option${h==="6ft"?" selected":""}>${h}</option>`).join("")}</select><input id="p-v" type="number" inputmode="decimal" min="1" max="4999" placeholder="${cur}" aria-label="Price paid"><button id="p-save">Add</button></div><div class="thanks" id="fbmsg"></div></div>`;
@@ -700,7 +700,7 @@ function loadGeo(c){if(GEO[c])return Promise.resolve();
  if(WEB)return fetch("/geo/"+c+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(g=>{GEO[c]=g});
  return (geoAll||(geoAll=fetch("geo.json").then(r=>r.json()))).then(g=>{Object.assign(GEO,g)})}
 // ---- city intro (also written into each city page for search engines)
-const KINDN={lot:["pop-up lot","pop-up lots"],gc:["garden centre","garden centres"],farm:["farm","farms"],mkt:["market","markets"],store:["shop","shops"]};
+const KINDN={lot:["pop-up lot","pop-up lots"],gc:["garden centre","garden centres"],del:["delivery service","delivery services"],farm:["farm","farms"],mkt:["market","markets"],store:["shop","shops"]};
 function pageTitle(c){const n=SEED.filter(s=>s.city===c).length;return`Where to buy a Christmas tree in ${CITIES[c].n} 2026 · ${n} places | Christmas Tree Finder`}
 function renderIntro(){const c=city,C=CITIES[c],items=SEED.filter(s=>s.city===c),cnt={};items.forEach(s=>cnt[s.kind]=(cnt[s.kind]||0)+1);
  const parts=Object.keys(KINDN).filter(k=>cnt[k]).map(k=>cnt[k]+" "+KINDN[k][cnt[k]>1?1:0]);
